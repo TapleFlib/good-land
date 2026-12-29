@@ -95,6 +95,49 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 @media(max-width:760px){.weeks{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:600px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2 .bk{grid-column:1/-1}.wk{height:46px}}
 @media(prefers-reduced-motion:no-preference){.wk{transition:background .15s,border-color .15s}}
+[hidden]{display:none!important}
+.hasgroup{padding-bottom:84px}
+.nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{border:0;background:none;min-height:60px;cursor:pointer;font-weight:600;color:var(--mute);border-top:3px solid transparent}
+.nav button[aria-selected=true]{color:var(--ink);border-top-color:var(--gold)}
+#group{max-width:680px;margin:0 auto}
+#group .card+.card,#group .card+.gh,#group .gh+.card{margin-top:14px}
+#group p{margin:0 0 12px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.gh h2{margin:0;font-size:26px}
+.gh small{color:var(--mute);font:400 15px/1.4 "Source Sans 3",sans-serif;letter-spacing:0;display:block;margin-top:4px}
+.who{display:flex;gap:10px;align-items:center}
+.who>div:last-child{line-height:1.3}
+.who small{color:var(--mute);font-size:14px;display:block}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cell);border:1px solid var(--line);font-family:Marcellus,serif;font-size:18px}
+.av.on{border:2px solid var(--gold)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;margin-top:14px}
+.week div{display:grid;justify-items:center;gap:3px;font-size:13px;color:var(--mute);text-align:center}
+.week .av.on+span{color:var(--ink)}
+.post .pr{font-family:Marcellus,serif;font-size:26px;line-height:1.2;margin:14px 0 6px!important}
+.post .th{font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .btn{padding:0 14px}
+.btn.on{border-color:var(--gold);background:var(--goldbg)}
+.lk{border:0;background:none;color:var(--mute);min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.cm{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.cm>div{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:4px 0;overflow-wrap:anywhere}
+.cm .lk{min-height:28px;flex:none}
+.cm form{display:flex;gap:8px;margin-top:8px}
+.cm form input{flex:1}
+.flag{background:var(--warn);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px}
+.step{display:grid;gap:12px}
+.step .btn{width:100%}
+.or{text-align:center;color:var(--mute);font-size:14px}
+.chk{display:flex;gap:10px;align-items:start;color:var(--ink);font-size:16px;font-weight:400;min-height:44px;margin:0}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--gold)}
+.mem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mem:first-of-type{border-top:0}
+.code{font-family:Marcellus,serif;font-size:28px;letter-spacing:.06em}
+#group ul{margin:0 0 12px;padding-left:20px}
+#group h3{font:400 20px/1.2 Marcellus,serif;margin:0 0 10px}
+#group textarea{min-height:88px;font-family:"Source Sans 3",sans-serif}
+.err{color:var(--c10);font-size:15px}
 </style>
 </head>
 <body>
@@ -102,6 +145,8 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
   <div class="top">
     <div><h1>The Good Land</h1><p class="sub">Weekly verse memory</p></div>
   </div>
+  <div id="group" hidden></div>
+  <div id="mine">
   <section class="card" id="detail" aria-live="polite"></section>
   <div class="pick">
     <h2>Choose a week</h2>
@@ -128,7 +173,9 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
     <p class="hint" id="bkMsg" aria-live="polite"></p>
   </details>
   <p class="status" id="status">Loading your verses…</p>
+</div>
 </div></main>
+<nav class="nav" id="nav" role="tablist" aria-label="Main" hidden><button id="tMine" role="tab">My verses</button><button id="tGroup" role="tab">Group</button></nav>
 
 <script>
 {
@@ -218,7 +265,7 @@ function renderDetail(){
     ${e.text?`<p class="vtext">${esc(e.text)}</p>`:""}
     <div class="meta"><span class="badge" title="Times memorized">${n}x</span><span>${e.saved?"Saved "+esc(fmtISO(e.saved)):"Date not noted"}</span>${rvLink(e)}</div>
     ${prev.length?`<div class="note">${n>1?`<b>Memorized ${n} times.</b> `:"<b>Chosen again later.</b> "}Also in: ${prev.map(p=>`week ${p.week}, ${p.year}`).join(" · ")}</div>`:""}
-    <div class="acts">${entries[key(today.getFullYear(),curWeek())]?"":`<button class="btn gold" id="addNow">Add verse for week ${curWeek()}</button>`}<button class="btn" id="edit">Change verse</button><button class="btn danger" id="rm">${removeArm?"Tap again to remove":"Remove"}</button></div>`;
+    <div class="acts">${entries[key(today.getFullYear(),curWeek())]?"":`<button class="btn gold" id="addNow">Add verse for week ${curWeek()}</button>`}${e.book?`<button class="btn" id="shareGrp">Share with group</button>`:""}<button class="btn" id="edit">Change verse</button><button class="btn danger" id="rm">${removeArm?"Tap again to remove":"Remove"}</button></div>`;
   }else{
     h+=`<label for="fRaw">Paste the verse</label>
     <textarea id="fRaw" placeholder="羅八 28『paste the verse text here』">${esc(e?e.raw:"")}</textarea>
@@ -327,6 +374,196 @@ setStatus("Saved on this device only.");
     },err=>{clearTimeout(timer);setStatus("Could not reach your account ("+(err?.message||"error")+"); saving on this device.")});
   }catch(err){setStatus("Saving on this device only.")}
 })();
+/* ---- group: sign-in, shared verses, Amens, comments, owner tools (Firebase) ---- */
+(()=>{
+const CFG={"firebase":{"apiKey":"AIzaSyA5UlMCb3zFK73iDORiIO9UxBrSyp399rM","authDomain":"good-land-app.firebaseapp.com","projectId":"good-land-app","storageBucket":"good-land-app.firebasestorage.app","messagingSenderId":"461178762650","appId":"1:461178762650:web:32629fb59fc0cdff663623"}};
+if(!CFG)return;
+const SDK="https://www.gstatic.com/firebasejs/13.5.1/";
+const box=$("group"),mine=$("mine");
+const wkOf=(y,w)=>y+"-"+pad(w),thisWk=()=>wkOf(new Date().getFullYear(),curWeek());
+const S={view:"load",user:null,owner:null,name:"",members:new Map(),reqs:[],reports:[],code:"",posts:[],amens:[],cms:[],wk:thisWk(),open:{},f:{},pick:null,compose:false,arm:"",err:"",msg:"",busy:false,ready:false};
+let F=null,offs=[],wkOffs=[],baseOffs=[];
+const isOwner=()=>!!S.user&&S.owner===S.user.uid;
+const nameOf=u=>S.members.get(u)||"Former member";
+const val=id=>S.f[id]??"";
+
+/* ---- connection ---- */
+async function connect(){
+  if(F)return;
+  const [a,u,d]=await Promise.all(["app","auth","firestore"].map(m=>import(SDK+`firebase-${m}.js`)));
+  const app=a.initializeApp(CFG.firebase),auth=u.getAuth(app),db=d.getFirestore(app);
+  if(CFG.emulator){u.connectAuthEmulator(auth,"http://127.0.0.1:19099",{disableWarnings:true});d.connectFirestoreEmulator(db,"127.0.0.1",18085)}
+  F={u,d,auth,db,root:d.doc(db,"groups/main"),col:n=>d.collection(db,"groups/main/"+n),at:(n,id)=>d.doc(db,"groups/main/"+n+"/"+id)};
+  u.onAuthStateChanged(auth,onUser);
+}
+const stop=l=>{l.forEach(f=>f());l.length=0};
+const lost=e=>{if(e.code==="permission-denied")return;S.err=say(e);draw()};
+function onUser(user){
+  stop(offs);stop(baseOffs);stop(wkOffs);
+  Object.assign(S,{user,owner:null,members:new Map(),reqs:[],reports:[],posts:[],amens:[],cms:[],code:"",busy:false,ready:false});
+  if(!user){S.view="intro";draw();return}
+  S.view="load";draw();
+  const {d}=F;
+  // wait until the server has saved a change: listening earlier is refused and the lists would stay frozen
+  const live=(ref,f)=>offs.push(d.onSnapshot(ref,{includeMetadataChanges:true},s=>{if(!s.metadata.hasPendingWrites)f(s)},lost));
+  live(F.root,s=>{S.owner=s.exists()?s.data().owner:null;S.ownKnown=true;route()});
+  live(F.at("members",user.uid),s=>{S.isMember=s.exists();S.memKnown=true;S.name=s.exists()?s.data().name:"";route()});
+  offs.push(d.onSnapshot(F.at("requests",user.uid),s=>{S.asked=s.exists();S.reqKnown=true;if(s.exists())S.askName=s.data().name;route()},lost));
+  S.memKnown=S.reqKnown=S.ownKnown=false;
+}
+function route(){
+  if(!S.user||!S.memKnown||!S.reqKnown||!S.ownKnown)return;
+  if(S.isMember&&S.owner===null)return; // the owner is needed to know which lists to open
+  if(S.isMember){
+    if(!S.ready){S.ready=true;listen();S.view="feed"}
+  }else{stop(baseOffs);stop(wkOffs);S.ready=false;S.members=new Map();S.view=S.asked?"wait":S.owner===null||isOwner()?"start":"code"}
+  draw();
+}
+function listen(){
+  const {d}=F;
+  baseOffs.push(d.onSnapshot(F.col("members"),s=>{S.members=new Map(s.docs.map(x=>[x.id,x.data().name]));draw()},lost));
+  if(isOwner()){
+    baseOffs.push(d.onSnapshot(F.col("requests"),s=>{S.reqs=s.docs.map(x=>({id:x.id,...x.data()}));draw()},lost));
+    baseOffs.push(d.onSnapshot(F.col("reports"),s=>{S.reports=s.docs.map(x=>({id:x.id,...x.data()}));draw()},lost));
+    baseOffs.push(d.onSnapshot(F.at("private","invite"),s=>{S.code=s.exists()?s.data().code:"";draw()},lost));
+  }
+  listenWeek();
+}
+function listenWeek(){
+  stop(wkOffs);S.posts=[];S.amens=[];S.cms=[];
+  const {d}=F,q=n=>d.query(F.col(n),d.where("wk","==",S.wk)),rows=s=>s.docs.map(x=>({id:x.id,...x.data({serverTimestamps:"estimate"})}));
+  const byTime=(a,b)=>(a.at?.toMillis?.()??0)-(b.at?.toMillis?.()??0);
+  wkOffs.push(d.onSnapshot(q("posts"),s=>{S.posts=rows(s).sort((a,b)=>byTime(b,a));draw()},lost));
+  wkOffs.push(d.onSnapshot(q("amens"),s=>{S.amens=rows(s);draw()},lost));
+  wkOffs.push(d.onSnapshot(q("comments"),s=>{S.cms=rows(s).sort(byTime);draw()},lost));
+}
+/* deletes in small batches; the server's rules decide what each person may delete */
+async function wipe(refs){const {d}=F;const seen=new Map(refs.map(r=>[r.path,r]));const l=[...seen.values()];
+  for(let i=0;i<l.length;i+=50){const b=d.writeBatch(F.db);l.slice(i,i+50).forEach(r=>b.delete(r));await b.commit()}}
+async function postParts(pid){const {d}=F;const r=await Promise.all(["amens","comments"].map(n=>d.getDocs(d.query(F.col(n),d.where("pid","==",pid)))));return r.flatMap(s=>s.docs.map(x=>x.ref))}
+async function reportsOn(pids){if(!isOwner())return [];const {d}=F;const s=await d.getDocs(F.col("reports"));return s.docs.filter(x=>pids.includes(x.data().pid)).map(x=>x.ref)}
+async function wipePerson(uid){
+  const {d}=F,by=n=>d.getDocs(d.query(F.col(n),d.where("uid","==",uid)));
+  const [p,a,c]=await Promise.all(["posts","amens","comments"].map(by));
+  const parts=(await Promise.all(p.docs.map(x=>postParts(x.id)))).flat();
+  await wipe([...parts,...await reportsOn(p.docs.map(x=>x.id)),...a.docs.map(x=>x.ref),...c.docs.map(x=>x.ref)]);
+  await wipe(p.docs.map(x=>x.ref));
+}
+
+/* ---- messages ---- */
+const MSG={"auth/invalid-credential":"That email or password isn't right.","auth/invalid-email":"That email address doesn't look right.","auth/email-already-in-use":"That email already has an account. Choose “I have an account”.","auth/weak-password":"Please use a longer password, at least 8 characters.","auth/password-does-not-meet-requirements":"Please use a stronger password, with at least 8 characters.","auth/too-many-requests":"Too many tries. Please wait a few minutes.","auth/popup-blocked":"Your phone blocked the Google window. Allow pop-ups, or use your email instead.","auth/popup-closed-by-user":"The Google window was closed before finishing.","auth/cancelled-popup-request":"","auth/operation-not-supported-in-this-environment":"Google sign-in doesn't work here. Please use your email instead.","auth/network-request-failed":"No internet connection. Please try again.","auth/unauthorized-domain":"This web address isn't allowed to sign in yet. Tell the group owner.","auth/operation-not-allowed":"This way of signing in isn't switched on yet. Tell the group owner.","unavailable":"No internet connection. Please try again.","permission-denied":"That isn't allowed. If you just joined or left, reopen the app and try again."};
+MSG["auth/wrong-password"]=MSG["auth/user-not-found"]=MSG["auth/invalid-credential"];
+const say=e=>MSG[e?.code]??"Something went wrong. Please try again."+(e?.code?` (${e.code})`:"");
+async function run(fn){if(S.busy)return;S.busy=true;S.err="";S.msg="";draw();try{await fn()}catch(e){S.err=say(e);console.warn(e?.code||e)}S.busy=false;draw()}
+
+/* ---- screens ---- */
+const av=(n,on)=>`<div class="av${on?" on":""}" aria-hidden="true">${esc([...(n||"?")][0])}</div>`;
+const two=(id,a,b)=>S.arm===id?b:a;
+const dis=()=>S.busy?" disabled":"";
+const errs=()=>(S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:"")+(S.msg?`<div class="flag" role="status" style="margin:0 0 14px">${esc(S.msg)}</div>`:"");
+const inp=(id,label,more="")=>`<div><label for="${id}">${label}</label><input id="${id}" value="${esc(val(id))}" ${more}></div>`;
+const when=t=>{const x=t?.toDate?.();if(!x)return "Just now";const days=Math.round((new Date(new Date().toDateString())-new Date(x.toDateString()))/864e5),h=x.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});return (days<=0?"Today":days===1?"Yesterday":fmtD(x))+", "+h};
+const PRIV=`<ul><li>Members see your name, shared verses, comments and Amens.</li><li>The group owner can also see your email, and could read anything stored in the group.</li><li>Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.</li><li>You can delete your posts or your whole account at any time.</li></ul>`;
+const out=`<button class="lk" data-a="out">Sign out</button>`;
+const V={
+load:()=>`<section class="card"><p class="empty">${S.err?esc(S.err):"Opening the group…"}</p>${S.err?`<div class="acts"><button class="btn" data-a="retry">Try again</button></div>`:""}</section>`,
+intro:()=>`<section class="card step"><h2>Memorize together</h2><p>Join your group to see each other's verse for the week, say Amen and leave a comment.</p><p class="hint" style="margin:0">Your own weekly verses work without an account.</p><button class="btn gold" data-a="go" data-v="signin">Join or open group</button></section>`,
+signin:()=>`<section class="card step"><h2>${S.mk?"Make an account":"Sign in"}</h2>${errs()}<button class="btn gold" data-a="google"${dis()}>Continue with Google</button><div class="or">or use your email</div>
+  <form class="step" data-f="mail">${inp("gE","Email",'type="email" autocomplete="email" required')}${`<div><label for="gP">Password</label><input id="gP" type="password" autocomplete="${S.mk?"new-password":"current-password"}" minlength="${S.mk?8:1}" required></div>`}
+  <button class="btn"${dis()}>${S.mk?"Make account":"Sign in with email"}</button></form>
+  <div class="row"><button class="lk" data-a="mk">${S.mk?"I have an account":"I'm new, make an account"}</button>${S.mk?"":`<button class="lk" data-a="forgot"${dis()}>Forgot password</button>`}</div><button class="lk" data-a="go" data-v="intro">Back</button></section>`,
+start:()=>`<section class="card step"><h2>Not open yet</h2><p>The group hasn't been started.</p>${errs()}<form class="step" data-f="start">${inp("gN","If you're the owner: your name to show",'maxlength="30" autocomplete="off" required')}<button class="btn gold"${dis()}>Start the group</button></form>${out}</section>`,
+code:()=>`<section class="card"><form class="step" data-f="join"><h2>Join your group</h2><p class="hint" style="margin:0">Signed in as ${esc(S.user.email)}</p>${inp("gC","Invite code",'autocomplete="off" autocapitalize="characters" required')}${inp("gN","Name to show",'maxlength="30" autocomplete="off" placeholder="e.g. Anna" required')}
+  <div><h3>Who sees what</h3>${PRIV}</div><label class="chk"><input type="checkbox" id="gA"${S.f.gA?" checked":""}><span>I'm 22 or older, and I've read who sees what.</span></label>${errs()}<button class="btn gold"${dis()}>Ask to join</button></form><div class="row">${out}<button class="lk" data-a="delacc">${two("delacc","Delete my account","Tap again to delete")}</button></div></section>`,
+wait:()=>`<section class="card step"><h2>Waiting for approval</h2><p>Thanks, ${esc(S.askName||"")}. The group owner will check your request. The group opens here by itself once you're approved.</p>${errs()}<button class="btn" data-a="unask"${dis()}>Cancel my request</button>${out}</section>`,
+feed:()=>{
+  const [y,w]=S.wk.split("-").map(Number),now=S.wk===thisWk(),did=new Set(S.posts.map(p=>p.uid)),ppl=[...S.members].sort((a,b)=>(b[0]===S.user.uid)-(a[0]===S.user.uid)||a[1].localeCompare(b[1]));
+  const [a,b]=weekRange(y,w),news=isOwner()?S.reqs.length+S.reports.length:0;
+  return `<div class="gh"><h2>Our group<small>${ppl.filter(x=>did.has(x[0])).length} of ${ppl.length} shared a verse</small></h2><button class="btn" data-a="go" data-v="members">Members${news?` (${news} new)`:""}</button></div>${errs()}
+  <section class="card"><div class="gh" style="margin:0"><h3 style="margin:0">Week ${w}<small>${fmtD(a)} – ${fmtD(b)}, ${y}</small></h3><div class="row"><button class="ib" data-a="wk" data-d="-1" aria-label="Earlier week">‹</button><button class="ib" data-a="wk" data-d="1" aria-label="Later week"${now?" disabled style=\"opacity:.3\"":""}>›</button></div></div>
+  <div class="week">${ppl.map(([u,n])=>`<div>${av(n,did.has(u))}<span>${esc(n)}</span></div>`).join("")}</div><p class="hint" style="margin:12px 0 0">A gold ring means they've shared.</p></section>
+  ${now?composer(did):""}${S.posts.map(post).join("")||`<section class="card"><p class="empty">No verses shared ${now?"yet this week":"that week"}.</p></section>`}`},
+members:()=>`<div class="gh"><h2>Members<small>${S.members.size} ${S.members.size===1?"person":"people"}</small></h2><button class="btn" data-a="go" data-v="feed">Back to group</button></div>${errs()}
+  ${isOwner()?`${S.reports.length?`<section class="card"><h3>Reported posts</h3>${S.reports.map(r=>{const [u,wk]=r.pid.split("_");return `<div class="mem"><div>${esc(nameOf(u))}, week ${+wk.split("-")[1]}<br><small class="hint">Reported by ${esc(nameOf(r.uid))}</small></div><div class="row"><button class="btn" data-a="see" data-w="${esc(wk)}">See post</button><button class="lk" data-a="keep" data-i="${esc(r.id)}">Keep it</button></div></div>`}).join("")}</section>`:""}
+  <section class="card"><h3>Waiting for you</h3>${S.reqs.map(p=>`<div class="mem"><div class="who">${av(p.name)}<div>${esc(p.name)}<small>${esc(p.email)}${p.verified?"":" (email not confirmed: check it's really them)"}</small></div></div><div class="row"><button class="btn gold" data-a="ok" data-i="${esc(p.id)}"${dis()}>Approve</button><button class="btn" data-a="no" data-i="${esc(p.id)}"${dis()}>Decline</button></div></div>`).join("")||`<p class="empty">No new requests.</p>`}</section>
+  <section class="card"><h3>Invite code</h3><p class="code">${esc(S.code)}</p><p class="hint">People also need your approval. Make a new code if this one gets out.</p><button class="btn" data-a="newcode"${dis()}>Make a new code</button></section>`:""}
+  <section class="card"><h3>In the group</h3>${[...S.members].sort((a,b)=>a[1].localeCompare(b[1])).map(([u,n])=>`<div class="mem"><div class="who">${av(n)}<div>${esc(n)}${u===S.user.uid||u===S.owner?`<small>${[u===S.user.uid?"You":"",u===S.owner?"Group owner":""].filter(Boolean).join(", ")}</small>`:""}</div></div>${isOwner()&&u!==S.user.uid?`<button class="lk" data-a="kick" data-i="${esc(u)}">${two("kick"+u,"Remove","Tap again: removes them and their posts")}</button>`:""}</div>`).join("")}</section>
+  <section class="card"><h3>Your account</h3><p class="hint" style="margin:0 0 10px">Signed in as ${esc(S.user.email)}</p>${PRIV}<div class="row"><button class="btn" data-a="out">Sign out</button>${isOwner()?"":`<button class="btn" data-a="leave"${dis()}>${two("leave","Leave group","Tap again: deletes your posts too")}</button><button class="btn danger" data-a="delacc"${dis()}>${two("delacc","Delete my account","Tap again: deletes your posts too")}</button>`}</div></section>`};
+function composer(did){
+  const e=S.pick||entries[key(new Date().getFullYear(),curWeek())];
+  if(did.has(S.user.uid)&&!S.compose)return "";
+  if(!e||!e.book)return `<section class="card"><h3>Share your verse</h3><p>${e?"The app couldn't recognise the reference of this week's verse, so it can't be shared yet.":`You haven't saved a verse for week ${curWeek()} yet.`}</p><button class="btn gold" data-a="add">${e?"Open my verse":"Add this week's verse"}</button></section>`;
+  return `<section class="card post"><h3>Share your verse</h3><p class="pr">${esc(refTxt(e))}</p><label for="gT">Your thoughts (optional)</label><textarea id="gT" maxlength="500" placeholder="What did you enjoy in this verse?">${esc(val("gT"))}</textarea><p class="hint">The group sees the reference and your thoughts, not the verse text.${did.has(S.user.uid)?" This replaces the verse you shared this week, with its Amens and comments.":""}</p><div class="row"><button class="btn gold" data-a="share"${dis()}>Share with group</button>${S.compose?`<button class="btn" data-a="cancel">Cancel</button>`:""}</div></section>`}
+function post(p){
+  if(!BOOKS[p.bi])return "";
+  const me=S.user.uid,r={...p,book:BOOKS[p.bi][0]},am=S.amens.filter(a=>a.pid===p.id),mineA=am.some(a=>a.uid===me),cs=S.cms.filter(c=>c.pid===p.id),id=esc(p.id),can=p.uid===me||isOwner(),rep=S.reports.some(x=>x.pid===p.id);
+  return `<section class="card post"><div class="who">${av(nameOf(p.uid),true)}<div><b>${esc(nameOf(p.uid))}</b><small>${esc(when(p.at))}</small></div></div><p class="pr">${esc(refTxt(r))}</p>${p.th?`<p class="th">${esc(p.th)}</p>`:""}<p>${rvLink(r)}</p>
+  <div class="row"><button class="btn${mineA?" on":""}" data-a="amen" data-i="${id}" aria-pressed="${mineA}">Amen${am.length?" "+am.length:""}</button><button class="btn" data-a="cm" data-i="${id}" aria-expanded="${!!S.open[p.id]}">Comments${cs.length?" "+cs.length:""}</button>
+  ${can?`<button class="lk" data-a="delpost" data-i="${id}">${two("p"+p.id,"Delete","Tap again to delete")}</button>`:S.f["rep"+p.id]?`<span class="hint" style="margin:0">Reported</span>`:`<button class="lk" data-a="report" data-i="${id}">Report</button>`}</div>
+  ${am.length?`<p class="hint" style="margin:10px 0 0">Amen from ${esc(am.map(a=>a.uid===me?"you":nameOf(a.uid)).join(", "))}</p>`:""}${rep?`<div class="flag">This post was reported. Delete it above, or choose “Keep it” under Members.</div>`:""}
+  ${S.open[p.id]?`<div class="cm">${cs.map(c=>`<div><span><b>${esc(nameOf(c.uid))}</b> ${esc(c.t)}</span>${c.uid===me||can?`<button class="lk" data-a="delcm" data-i="${esc(c.id)}">Delete</button>`:""}</div>`).join("")}<form data-f="cm" data-i="${id}"><input aria-label="Write a comment" id="c_${id}" maxlength="300" placeholder="Write a comment" value="${esc(val("c_"+p.id))}"><button class="btn">Send</button></form></div>`:""}</section>`}
+/* redraws keep what someone is typing, and where */
+function draw(){
+  if(box.hidden)return;
+  const a=document.activeElement,keep=a&&box.contains(a)&&a.id?{id:a.id,s:a.type==="email"?null:a.selectionStart,e:a.selectionEnd}:null,pw=$("gP")?.value;
+  box.innerHTML=V[S.view]();
+  if(pw&&$("gP"))$("gP").value=pw;
+  const n=keep&&$(keep.id);if(n){n.focus({preventScroll:true});try{if(keep.s!=null)n.setSelectionRange(keep.s,keep.e)}catch(x){}}
+}
+function tab(t){const g=t==="group";box.hidden=!g;mine.hidden=g;$("tMine").setAttribute("aria-selected",String(!g));$("tGroup").setAttribute("aria-selected",String(g));scrollTo(0,0);
+  if(g){if(S.wk!==thisWk()&&S.view!=="feed")S.wk=thisWk();draw();connect().catch(()=>{F=null;S.view="load";S.err="The group needs an internet connection.";draw()})}}
+
+/* ---- actions ---- */
+const armed=id=>{if(S.arm===id){S.arm="";return true}S.arm=id;draw();return false};
+const newCode=()=>{const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));return "GOOD-"+[...r].map(x=>c[x%c.length]).join("")};
+const A={
+ go:d=>{S.view=d.v;S.err=S.msg="";draw();scrollTo(0,0)},
+ retry:()=>{S.err="";tab("group")},
+ mk:()=>{S.mk=!S.mk;S.err=S.msg="";draw()},
+ google:()=>run(async()=>{await F.u.signInWithPopup(F.auth,new F.u.GoogleAuthProvider())}),
+ forgot:()=>{const e=val("gE").trim();if(!e){S.err="Type your email first, then tap Forgot password.";draw();return}run(async()=>{await F.u.sendPasswordResetEmail(F.auth,e);S.msg="If that email has an account, a reset link is on its way. Check spam too."})},
+ out:()=>run(async()=>{S.f={};S.open={};await F.u.signOut(F.auth)}),
+ unask:()=>run(()=>F.d.deleteDoc(F.at("requests",S.user.uid))),
+ wk:d=>{let [y,w]=S.wk.split("-").map(Number);w+=+d.d;if(w<1){y--;w=52}if(w>52){y++;w=1}if(wkOf(y,w)>thisWk())return;S.wk=wkOf(y,w);listenWeek();draw()},
+ see:d=>{S.wk=d.w;listenWeek();S.view="feed";draw();scrollTo(0,0)},
+ amen:d=>run(async()=>{const r=F.at("amens",d.i+"_"+S.user.uid);S.amens.some(a=>a.pid===d.i&&a.uid===S.user.uid)?await F.d.deleteDoc(r):await F.d.setDoc(r,{pid:d.i,uid:S.user.uid,wk:S.wk})}),
+ cm:d=>{S.open[d.i]=!S.open[d.i];draw()},
+ delcm:d=>run(()=>F.d.deleteDoc(F.at("comments",d.i))),
+ delpost:d=>{if(armed("p"+d.i))run(async()=>{await wipe([...await postParts(d.i),...await reportsOn([d.i])]);await F.d.deleteDoc(F.at("posts",d.i));S.msg="Post deleted."})},
+ report:d=>run(async()=>{await F.d.setDoc(F.at("reports",d.i+"_"+S.user.uid),{pid:d.i,uid:S.user.uid,at:F.d.serverTimestamp()});S.f["rep"+d.i]=1;S.msg="Thanks. The group owner will look at that post."}),
+ keep:d=>run(()=>F.d.deleteDoc(F.at("reports",d.i))),
+ share:()=>run(async()=>{const e=S.pick||entries[key(new Date().getFullYear(),curWeek())],wk=thisWk(),pid=S.user.uid+"_"+wk;
+   await wipe(await postParts(pid)); /* always ask the server: the list on screen may still be loading */
+   await F.d.setDoc(F.at("posts",pid),{uid:S.user.uid,wk,bi:e.bi,ch:e.ch,v1:e.v1,v2:e.v2||0,th:val("gT").trim(),at:F.d.serverTimestamp()});
+   S.f.gT="";S.pick=null;S.compose=false;S.msg="Shared with your group.";scrollTo(0,0)}),
+ cancel:()=>{S.compose=false;S.pick=null;S.f.gT="";draw()},
+ add:()=>{year=new Date().getFullYear();week=curWeek();editing=false;render();tab("mine")},
+ ok:d=>run(async()=>{const r=S.reqs.find(x=>x.id===d.i),b=F.d.writeBatch(F.db);b.set(F.at("members",d.i),{name:r.name,at:F.d.serverTimestamp()});b.delete(F.at("requests",d.i));await b.commit()}),
+ no:d=>run(()=>F.d.deleteDoc(F.at("requests",d.i))),
+ newcode:()=>run(()=>F.d.setDoc(F.at("private","invite"),{code:newCode()})),
+ kick:d=>{if(armed("kick"+d.i))run(async()=>{await F.d.deleteDoc(F.at("members",d.i));await wipePerson(d.i);S.msg="Removed. Make a new invite code if you don't want them to ask again."})},
+ leave:()=>{if(armed("leave"))run(async()=>{const u=S.user.uid;await wipePerson(u);await F.d.deleteDoc(F.at("members",u))})},
+ delacc:()=>{if(!armed("delacc"))return;run(async()=>{const u=S.user;
+   if(Date.now()-new Date(u.metadata.lastSignInTime)>4*6e4){S.err="For safety, sign out, sign in again, then delete your account within a few minutes.";const m=S.err;setTimeout(()=>{S.err=m;draw()});return}
+   if(S.isMember){await wipePerson(u.uid);await F.d.deleteDoc(F.at("members",u.uid))}
+   await F.d.deleteDoc(F.at("requests",u.uid));await F.u.deleteUser(u);S.f={}})}};
+const FORMS={
+ mail:()=>{const p=$("gP").value,e=val("gE").trim();run(async()=>{if(S.mk){const c=await F.u.createUserWithEmailAndPassword(F.auth,e,p);F.u.sendEmailVerification(c.user).catch(()=>{})}else await F.u.signInWithEmailAndPassword(F.auth,e,p)})},
+ start:()=>{const n=val("gN").trim();if(!n)return;run(async()=>{const {d}=F,u=S.user.uid;
+   if(!isOwner())await d.setDoc(F.root,{owner:u,at:d.serverTimestamp()}).catch(e=>{if(e.code==="permission-denied"){S.err="Only the owner's Google account can start the group.";throw {code:"x-owner"}}throw e});
+   await d.setDoc(F.at("private","invite"),{code:newCode()});await d.setDoc(F.at("members",u),{name:n,at:d.serverTimestamp()})})},
+ join:()=>{const n=val("gN").trim();S.err=!n?"Please enter the name to show.":!S.f.gA?"Please tick the box to continue.":"";if(S.err){draw();return}
+   run(async()=>{try{await F.d.setDoc(F.at("requests",S.user.uid),{name:n,email:S.user.email,verified:(await S.user.getIdTokenResult(true)).claims.email_verified===true,code:val("gC").trim().toUpperCase(),adult:true,at:F.d.serverTimestamp()})}catch(e){throw e.code==="permission-denied"?{code:"x-code"}:e}})},
+ cm:f=>{const i=f.dataset.i,k="c_"+i,t=val(k).trim();if(!t)return;run(async()=>{await F.d.addDoc(F.col("comments"),{pid:i,uid:S.user.uid,wk:S.wk,t,at:F.d.serverTimestamp()});S.f[k]=""})}};
+MSG["x-owner"]="Only the owner's Google account can start the group.";MSG["x-code"]="That invite code isn't right. Check it with the group owner.";
+box.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;if(!["delpost","kick","leave","delacc"].includes(a))S.arm="";A[a](b.dataset)});
+box.addEventListener("input",ev=>{const t=ev.target;if(!t.id||t.id==="gP")return;S.f[t.id]=t.type==="checkbox"?t.checked:t.value});
+box.addEventListener("submit",ev=>{ev.preventDefault();FORMS[ev.target.dataset.f](ev.target)});
+$("tMine").onclick=()=>tab("mine");$("tGroup").onclick=()=>tab("group");
+$("detail").addEventListener("click",ev=>{if(ev.target.id!=="shareGrp")return;S.pick=entries[key(year,week)];S.compose=true;S.wk=thisWk();if(S.ready){S.view="feed";listenWeek()}tab("group")});
+document.body.classList.add("hasgroup");$("nav").hidden=false;$("tMine").setAttribute("aria-selected","true");
+})();
+
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 }
