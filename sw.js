@@ -1,5 +1,5 @@
 // Always opens the saved page. Only the app's Update button replaces it (updates/updates.js).
-const C="verse-memory-7a15894216",FONTS="verse-memory-fonts",PAGE="verse-memory-page",FILES=["manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="verse-memory-5da41e4361",FONTS="verse-memory-fonts",PAGE="verse-memory-page",FILES=["manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{self.skipWaiting();const fresh=f=>new Request(f,{cache:"no-cache"});e.waitUntil(Promise.all([caches.open(C).then(c=>c.addAll(FILES.map(fresh))),caches.open(PAGE).then(async c=>{if(!await c.match("./"))await c.add(fresh("./"))})]))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("verse-memory-")&&k!==C&&k!==FONTS&&k!==PAGE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
