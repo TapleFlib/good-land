@@ -139,6 +139,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 #group textarea{min-height:88px;font-family:"Source Sans 3",sans-serif}
 .err{color:var(--c10);font-size:15px}
 .upbar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:6;max-width:520px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;background:var(--panel);border:1px solid var(--gold);border-radius:14px;box-shadow:0 6px 24px #0005}
+.upbar div{display:flex;gap:8px;flex:none}
 .upbar[hidden]{display:none}
 </style>
 </head>
@@ -168,27 +169,32 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
     </section>
   <details class="card" id="bk" style="margin-top:18px">
     <summary style="cursor:pointer;font-family:Marcellus,serif;font-size:20px;min-height:32px">Backup and restore</summary>
-    <p class="hint">Backup copies all your verses as text. Paste that text into Restore on another device, such as a new phone, to bring them over. Restore adds to what is there; a week that already has a verse is replaced.</p>
-    <div class="acts"><button class="btn" id="bkShow">Show backup</button><button class="btn" id="bkCopy">Copy backup</button></div>
-    <textarea id="bkText" aria-label="Backup or restore text" placeholder="Backup text appears here, or paste backup text to restore"></textarea>
-    <div class="acts"><button class="btn gold" id="bkRestore">Restore from pasted text</button></div>
+    <p class="hint">Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.</p>
+    <div class="acts"><button class="btn gold" id="bkSave">Save backup file</button><button class="btn" id="bkOpen">Restore from file</button></div>
+    <input type="file" id="bkFile" accept=".txt,.json,text/plain" aria-label="Backup file" hidden>
     <p class="hint" id="bkMsg" aria-live="polite"></p>
+    <details>
+      <summary class="hint" style="cursor:pointer;min-height:32px">Copy and paste instead</summary>
+      <div class="acts"><button class="btn" id="bkShow">Show backup</button><button class="btn" id="bkCopy">Copy backup</button></div>
+      <textarea id="bkText" aria-label="Backup or restore text" placeholder="Backup text appears here, or paste backup text to restore"></textarea>
+      <div class="acts"><button class="btn" id="bkRestore">Restore from pasted text</button></div>
+    </details>
   </details>
   <details class="card" id="help" style="margin-top:14px">
     <summary style="cursor:pointer;font-family:Marcellus,serif;font-size:20px;min-height:32px">Help and updates</summary>
     <p class="hint"><b>Save a verse:</b> choose a week, paste the verse with its reference first, then tap Save.</p>
     <p class="hint"><b>2x:</b> you saved the same verse in another week too.</p>
-    <p class="hint"><b>Changing phones:</b> your verses stay on this phone, so copy a backup above and restore it on the new one.</p>
-    <p class="hint"><b>Updates:</b> the app updates itself when you open it with internet. Your verses stay.</p>
+    <p class="hint"><b>Changing phones:</b> your verses stay on this phone, so save a backup file above and open it on the new one.</p>
+    <p class="hint"><b>Updates:</b> when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.</p>
     <div class="acts"><button class="btn" id="upCheck">Check for updates</button></div>
-    <p class="hint" id="upMsg" aria-live="polite">Version e83aea186c</p>
+    <p class="hint" id="upMsg" aria-live="polite">Version 3055e59abf</p>
   </details>
   <p class="status" id="status">Loading your verses…</p>
 </div>
 </div></main>
 <nav class="nav" id="nav" role="tablist" aria-label="Main" hidden><button id="tMine" role="tab">My verses</button><button id="tGroup" role="tab">Group</button></nav>
 
-<div class="upbar" id="upBar" role="status" hidden><span>A new version is ready.</span><button class="btn gold" id="upNow">Update</button></div>
+<div class="upbar" id="upBar" role="status" hidden><span id="upTxt"></span><div><button class="btn" id="upLater">Later</button><button class="btn gold" id="upNow">Update</button></div></div>
 <script>
 {
 const BOOKS=[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Songs",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
@@ -576,22 +582,44 @@ $("detail").addEventListener("click",ev=>{if(ev.target.id!=="shareGrp")return;S.
 document.body.classList.add("hasgroup");$("nav").hidden=false;$("tMine").setAttribute("aria-selected","true");
 })();
 
-/* ---- updates: phones wake the old page instead of reloading it, so look for a newer one ourselves ---- */
+/* ---- backup as a text file: verses to read first, then one line of data for Restore ---- */
 {
-const BUILD="e83aea186c",say=t=>{$("upMsg").textContent=t},bar=$("upBar");
-let last=0,going=false;
+const MARK="--- For Restore. Please don't change the line below. ---",tell=t=>{$("bkMsg").textContent=t};
+const day=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+$("bkSave").onclick=async()=>{
+  const list=Object.values(entries).sort((a,b)=>a.year-b.year||a.week-b.week);
+  if(!list.length){tell("No verses to back up yet.");return}
+  const name="good-land-backup-"+day()+".txt";
+  // the first characters mark it as UTF-8, so Chinese shows correctly in every text app
+  const text="\ufeffThe Good Land backup, "+day()+"\n\n"+list.map(e=>e.year+", week "+e.week+": "+refTxt(e)+"\n"+(e.raw||e.text||"")).join("\n\n")+"\n\n"+MARK+"\n"+JSON.stringify(list)+"\n";
+  const file=new File([text],name,{type:"text/plain"});
+  // iPhone home screen apps save files through the share sheet
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});tell("Backup ready. Keep "+name+" somewhere safe.");return}catch(e){if(e.name==="AbortError"){tell("Backup not saved.");return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  tell("Look for "+name+" in your Downloads. Keep a copy somewhere other than this phone.");
+};
+const paste=$("bkRestore").onclick,data=t=>{t=t.replace(/^\ufeff/,"");const i=t.lastIndexOf(MARK);return (i<0?t:t.slice(i+MARK.length)).trim()};
+$("bkRestore").onclick=()=>{$("bkText").value=data($("bkText").value);return paste()};
+$("bkOpen").onclick=()=>$("bkFile").click();
+$("bkFile").onchange=async()=>{
+  const f=$("bkFile").files[0];if(!f)return;
+  try{$("bkText").value=data(await f.text());await paste()}catch(e){tell("Couldn't open that file.")}
+  $("bkText").value="";$("bkFile").value="";
+};
+}
+/* ---- updates: look for a newer version, then ask. Nothing changes until Update is tapped ---- */
+{
+const BUILD="3055e59abf",say=t=>{$("upMsg").textContent=t},bar=$("upBar"),ask=t=>{$("upTxt").textContent=t;bar.hidden=false};
+let last=0,going=false,sure=false,later="",laterAt=0;
 const newest=async()=>{const r=await fetch("sw.js?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("offline");return (/verse-memory-([0-9a-f]{10})/.exec(await r.text())||[])[1]||BUILD};
-// never reload while someone is typing or signing in
-const typing=()=>[...document.querySelectorAll("textarea,input")].some(e=>e.type!=="search"&&(e.value!==e.defaultValue||(e.closest("#group")&&e.value)))||!!document.querySelector("#group:not([hidden]) form");
+const typing=()=>[...document.querySelectorAll("textarea,input")].some(e=>e.type!=="search"&&e.id!=="bkText"&&(e.value!==e.defaultValue||(e.closest("#group")&&e.value)));
 async function update(v){
-  if(going)return;going=true;
-  try{
-    const r=await fetch("./?t="+Date.now(),{cache:"no-store"}),t=await r.text();
-    if(!r.ok||!t.includes(v))throw Error("not ready");
-    // replace the saved copy first, so a slow connection can't bring the old page back
-    for(const k of await caches.keys())if(k.startsWith("verse-memory-")&&k!=="verse-memory-fonts")await (await caches.open(k)).put("./",new Response(t,{headers:{"Content-Type":"text/html; charset=utf-8"}}));
-    sessionStorage.setItem("updated-to",v);location.reload();
-  }finally{going=false}
+  const r=await fetch("./?t="+Date.now(),{cache:"no-store"}),t=await r.text();
+  if(!r.ok||!t.includes(v))throw Error("not ready");
+  // sw.js always opens this saved page, so replacing it is the update
+  await (await caches.open("verse-memory-page")).put("./",new Response(t,{headers:{"Content-Type":"text/html; charset=utf-8"}}));
+  location.reload();
 }
 async function check(asked){
   if(!asked&&Date.now()-last<30000)return;last=Date.now();
@@ -599,12 +627,19 @@ async function check(asked){
   try{
     const v=await newest();
     if(v===BUILD){bar.hidden=true;if(asked)say("You have the newest version ("+BUILD+").");return}
-    if(!typing()&&(asked||sessionStorage.getItem("updated-to")!==v)){say("Updating…");await update(v);return}
-    bar.hidden=false;if(asked)say("A new version is ready. Finish what you're typing, then tap Update.");
+    if(asked)say("A new version is ready. Tap Update to get it.");
+    // after Later, stay quiet for half a day
+    if(asked||v!==later||Date.now()-laterAt>432e5){if(bar.hidden){sure=false;ask("A new version is ready.")}}
   }catch(e){if(asked)say("Couldn't check. Please try again with internet.")}
 }
 $("upCheck").onclick=()=>check(true);
-$("upNow").onclick=async()=>{try{await update(await newest())}catch(e){say("Couldn't update. Please try again with internet.");$("help").open=true;$("help").scrollIntoView()}};
+$("upLater").onclick=async()=>{bar.hidden=true;laterAt=Date.now();try{later=await newest()}catch(e){}};
+$("upNow").onclick=async()=>{
+  if(going)return;
+  if(typing()&&!sure){sure=true;ask("Save what you're typing first, or tap Update again.");return}
+  going=true;ask("Updating…");
+  try{await update(await newest())}catch(e){ask("Couldn't update. Please try again with internet.")}finally{going=false}
+};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 addEventListener("pageshow",e=>{if(e.persisted)check()});
 setInterval(()=>{if(!document.hidden)check()},900000);
