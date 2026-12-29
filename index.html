@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Good Land</title>
+<meta name="description" content="Save one memory verse a week and see when you memorize it again.">
+<meta name="theme-color" content="#dcdde0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="The Good Land">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+TC:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c0:#dcdde0;--c1:#f1f1f3;--c2:#c3c5ca;--c3:#1d1e21;--c4:#5d6068;--c5:#9c7a22;--c6:#f3e7c4;--c7:#e8e9eb;--c8:#fff4d6;--c9:#fff;--c10:#9b2c2c;--c11:#fff}
+@media(prefers-color-scheme:dark){:root{--c0:#17181b;--c1:#24262a;--c2:#3a3d43;--c3:#ececee;--c4:#a3a6ad;--c5:#d6b35e;--c6:#3b3220;--c7:#2c2f34;--c8:#3a3120;--c9:#17181b;--c10:#ff9b9b;--c11:#1d1f23}}
+/* VOICE everyday, calm and reverent
+   IDEA a grey cloth-bound memory journal with gilt-edged week tabs
+   PICTURE the 52-week grid itself, gold marks where verses are kept
+   COLOUR greys for ground and panels, gold for marks, badges and the save action
+   TYPE Marcellus for references and titles + Source Sans 3 for text
+   LAYOUT year bar, week grid across the top, the chosen week's verse below beside the history; stacked on phone */
+:root{color-scheme:light dark;--bg:var(--c0);--panel:var(--c1);--line:var(--c2);--ink:var(--c3);--mute:var(--c4);--gold:var(--c5);--goldbg:var(--c6);--cell:var(--c7);--warn:var(--c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,.ref{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}
+h2{font-size:22px;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.top h1 .zh{color:var(--gold);font-family:"Noto Serif TC","PMingLiU","Songti TC",serif;font-size:.8em;white-space:nowrap}
+.sub{margin:4px 0 0;color:var(--mute)}
+.year{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.year b{font-family:Marcellus,serif;font-size:24px;font-weight:400;min-width:72px;text-align:center}
+button,select,input,textarea{font:inherit;color:inherit}
+.ib{width:44px;height:44px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-size:20px}
+.ib:hover{background:var(--cell)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:15px;margin-bottom:14px}
+.stats strong{color:var(--ink);font-size:18px}
+.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.wk{position:relative;height:52px;border:1px solid transparent;border-radius:9px;background:var(--cell);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.wk:hover{border-color:var(--line)}
+.wk i{width:7px;height:7px;border-radius:50%;background:transparent}
+.wk.has i{background:var(--gold)}
+.wk.now{border-color:var(--gold)}
+.wk.sel{background:var(--gold);color:var(--c9)}
+.wk.sel.has i{background:currentColor}
+.wk em{position:absolute;top:2px;right:4px;font-style:normal;font-size:11px;color:var(--gold);font-weight:700}
+.wk.sel em{color:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend .l1::before{background:var(--gold)}.legend .l2::before{border:2px solid var(--gold);border-radius:3px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.pick h2{margin:0}
+#detail{scroll-margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.wkhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:14px}
+.wkhead small{color:var(--mute);font-size:15px}
+.ref{font-size:clamp(26px,3.4vw,34px)}
+.vtext{font-family:"Noto Serif TC","PMingLiU","Songti TC",serif;font-size:19px;line-height:1.75;margin:12px 0 0;white-space:pre-wrap}
+.zhref{font-family:"Noto Serif TC","PMingLiU",serif;color:var(--mute);font-size:17px;margin-left:10px}
+.det{margin-top:10px;font-size:15px;color:var(--mute)}
+.det .badge{font-family:Marcellus,serif;font-size:16px;font-weight:400;padding:0 12px}
+.det.bad{color:var(--c10)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--mute);font-size:15px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:28px;padding:0 9px;border-radius:14px;background:var(--goldbg);color:var(--gold);font-weight:700;border:1px solid var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+select,input,textarea{width:100%;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--c11)}
+textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resize:vertical;margin-top:4px}
+.field{margin-top:12px}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--warn);border:1px solid var(--gold);font-size:15px}
+.note b{color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--cell);cursor:pointer;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--c9)}
+.btn.gold:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{color:var(--c10)}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+.hint a{color:var(--gold)}
+.empty{color:var(--mute);margin:0}
+#search{margin-bottom:10px}
+.hist{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
+.hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .r{font-family:Marcellus,serif;font-size:18px}
+.hist .w{grid-column:1/-1;color:var(--mute);font-size:14px}
+.hist button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.status{color:var(--mute);font-size:13px;margin-top:18px}
+@media(max-width:760px){.weeks{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:600px){.grid2{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2 .bk{grid-column:1/-1}.wk{height:46px}}
+@media(prefers-reduced-motion:no-preference){.wk{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>The Good Land <span class="zh" lang="zh-Hant">美地</span></h1><p class="sub">Weekly verse memory</p></div>
+  </div>
+  <section class="card" id="detail" aria-live="polite"></section>
+  <div class="pick">
+    <h2>Choose a week</h2>
+    <div class="year" role="group" aria-label="Year">
+      <button class="ib" id="yPrev" aria-label="Previous year">‹</button>
+      <b id="yLbl">2026</b>
+      <button class="ib" id="yNext" aria-label="Next year">›</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="weeks" id="weeks" role="tablist" aria-label="Weeks of the year"></div>
+  <div class="legend"><span class="l1">Verse saved</span><span class="l2">This week</span><span>2x = memorized again</span></div>
+    <section class="card" style="margin-top:18px">
+      <h2>All memorized verses</h2>
+      <input id="search" type="search" placeholder="Search, e.g. John 3" aria-label="Search verses">
+      <ul class="hist" id="hist"></ul>
+    </section>
+  <details class="card" id="bk" style="margin-top:18px">
+    <summary style="cursor:pointer;font-family:Marcellus,serif;font-size:20px;min-height:32px">Backup and restore</summary>
+    <p class="hint">Backup copies all your verses as text. Paste that text into Restore on another device, such as a new phone, to bring them over. Restore adds to what is there; a week that already has a verse is replaced.</p>
+    <div class="acts"><button class="btn" id="bkShow">Show backup</button><button class="btn" id="bkCopy">Copy backup</button></div>
+    <textarea id="bkText" aria-label="Backup or restore text" placeholder="Backup text appears here, or paste backup text to restore"></textarea>
+    <div class="acts"><button class="btn gold" id="bkRestore">Restore from pasted text</button></div>
+    <p class="hint" id="bkMsg" aria-live="polite"></p>
+  </details>
+  <p class="status" id="status">Loading your verses…</p>
+</div></main>
+
+<script>
+{
+const BOOKS=[["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Songs",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();
+const pad=n=>String(n).padStart(2,"0");
+const localISO=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmtISO=s=>{const [y,m,d]=String(s).split("-").map(Number);return y?MON[m-1]+" "+d+", "+y:""};
+const fmtD=d=>MON[d.getMonth()]+" "+d.getDate();
+const weekRange=(y,w)=>[new Date(y,0,1+7*(w-1)),w===52?new Date(y,11,31):new Date(y,0,7*w)];
+const curWeek=()=>{const s=new Date(today.getFullYear(),0,1);return Math.min(52,Math.floor((today-s)/864e5/7)+1)};
+
+let year=today.getFullYear(), week=curWeek(), entries={}, editing=false, store=null, removeArm=0;
+const key=(y,w)=>y+"-w"+pad(w);
+/* Chinese Recovery Version book abbreviations (traditional + simplified), same order as BOOKS */
+const ZH=[["創","创"],["出"],["利"],["民"],["申"],["書","书"],["士"],["得"],["撒上"],["撒下"],["王上"],["王下"],["代上"],["代下"],["拉"],["尼"],["斯"],["伯"],["詩","诗"],["箴"],["傳","传"],["歌"],["賽","赛"],["耶"],["哀"],["結","结"],["但"],["何"],["珥"],["摩"],["俄"],["拿"],["彌","弥"],["鴻","鸿"],["哈"],["番"],["該","该"],["亞","亚"],["瑪","玛"],["太"],["可"],["路"],["約","约"],["徒"],["羅","罗"],["林前"],["林後","林后"],["加"],["弗"],["腓"],["西"],["帖前"],["帖後","帖后"],["提前"],["提後","提后"],["多"],["門","门"],["來","来"],["雅"],["彼前"],["彼後","彼后"],["約壹","约壹","約一書","约一书"],["約貳","约贰","約二書","约二书"],["約參","约叁","約三書","约三书"],["猶","犹"],["啟","启"]];
+const ALIAS=ZH.flatMap((a,i)=>a.map(s=>[s,i])).sort((x,y)=>y[0].length-x[0].length);
+const CN={零:0,〇:0,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
+function cnNum(s){
+  if(/^\d+$/.test(s))return +s;
+  s=s.replace(/^廿/,"二十").replace(/^卅/,"三十");
+  if(!/[十百]/.test(s))return s.split("").reduce((n,c)=>n*10+(CN[c]??NaN),0); /* 一一九 style */
+  let n=0,cur=0;
+  for(const c of s){if(c==="百"){n+=(cur||1)*100;cur=0}else if(c==="十"){n+=(cur||1)*10;cur=0}else cur=CN[c]??NaN}
+  return n+cur;
+}
+function parseVerse(raw){
+  const s=String(raw).trim();
+  const tidy=t=>/[一-鿿]/.test(t)?t.replace(/\s*\n\s*/g,""):t.trim();
+  for(const [ab,bi] of ALIAS){
+    if(!s.startsWith(ab))continue;
+    const rest=s.slice(ab.length);
+    let m=rest.match(/^\s*([零〇一二兩三四五六七八九十百廿卅]+|\d+\s*[:：])\s*(\d+)(?:\s*[-~～–—至、,，]\s*(\d+))?/);
+    let ch;
+    if(m)ch=cnNum(m[1].replace(/\s*[:：]$/,""));
+    else if(BOOKS[bi][1]===1&&(m=rest.match(/^\s*(?:)(\d+)(?:\s*[-~～–—至、,，]\s*(\d+))?/))){m=[m[0],"",m[1],m[2]];ch=1}
+    if(!m||!(ch>=1&&ch<=BOOKS[bi][1]))continue;
+    const v1=+m[2],v2=m[3]&&+m[3]>v1?+m[3]:"";
+    return {bi,book:BOOKS[bi][0],ch,v1,v2,zhRef:s.slice(0,ab.length+m[0].length).trim(),text:tidy(rest.slice(m[0].length))};
+  }
+  return {text:tidy(s)};
+}
+const refKey=e=>e.book?[e.book,e.ch,e.v1,e.v2||e.v1].join("|"):"txt|"+String(e.text||e.raw||"").replace(/\s+/g,"").slice(0,60);
+const refTxt=e=>e.book?e.book+" "+e.ch+":"+e.v1+(e.v2&&e.v2!==e.v1?"–"+e.v2:""):(e.zhRef||"Verse");
+const ord=e=>e.year*100+e.week;
+const all=()=>Object.values(entries).sort((a,b)=>ord(a)-ord(b));
+const timesUpTo=e=>all().filter(x=>refKey(x)===refKey(e)&&ord(x)<=ord(e)).length;
+const others=(rk,exceptId)=>all().filter(x=>refKey(x)===rk&&key(x.year,x.week)!==exceptId);
+
+/* ---- storage: Claude account (db) if available, else this device ---- */
+const LS="verse-memory-v1";
+const local={
+  load(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}},
+  save(){try{localStorage.setItem(LS,JSON.stringify(entries))}catch(e){}}
+};
+async function put(e){const id=key(e.year,e.week);entries[id]=e;render();
+  if(store){try{await store.col.doc(id).set(e)}catch(err){setStatus("Could not save to your account: "+err.message)}}else local.save()}
+async function del(id){delete entries[id];render();
+  if(store){try{await store.col.doc(id).delete()}catch(err){setStatus("Could not remove: "+err.message)}}else local.save()}
+function setStatus(t){$("status").textContent=t}
+
+/* ---- render ---- */
+function render(){renderTop();renderWeeks();renderDetail();renderHist()}
+function renderTop(){
+  $("yLbl").textContent=year;
+  const yr=all().filter(e=>e.year===year);
+  const rep=yr.filter(e=>timesUpTo(e)>1).length;
+  const uniq=new Set(all().map(refKey)).size;
+  $("stats").innerHTML=`<span><strong>${yr.length}</strong> of 52 weeks filled in ${year}</span><span><strong>${rep}</strong> repeated this year</span><span><strong>${uniq}</strong> different verses in total</span>`;
+}
+function renderWeeks(){
+  const cw=year===today.getFullYear()?curWeek():0;
+  let h="";
+  for(let w=1;w<=52;w++){const e=entries[key(year,w)];const n=e?timesUpTo(e):0;
+    h+=`<button class="wk${e?" has":""}${w===cw?" now":""}${w===week?" sel":""}" role="tab" aria-selected="${w===week}" data-w="${w}" title="Week ${w}${e?" · "+esc(refTxt(e)):""}">${n>1?`<em>${n}x</em>`:""}${w}<i></i></button>`}
+  $("weeks").innerHTML=h;
+}
+function renderDetail(){
+  const [a,b]=weekRange(year,week);const id=key(year,week);const e=entries[id];
+  let h=`<div class="wkhead"><h2 style="margin:0">Week ${week}</h2><small>${fmtD(a)} – ${fmtD(b)}, ${year}</small></div>`;
+  if(e&&!editing){
+    const n=timesUpTo(e);const prev=others(refKey(e),id);
+    h+=`<p><span class="ref">${esc(refTxt(e))}</span>${e.zhRef?`<span class="zhref">${esc(e.zhRef)}</span>`:""}</p>
+    ${e.text?`<p class="vtext">${esc(e.text)}</p>`:""}
+    <div class="meta"><span class="badge" title="Times memorized">${n}x</span><span>${e.saved?"Saved "+esc(fmtISO(e.saved)):"Date not noted"}</span>${rvLink(e)}</div>
+    ${prev.length?`<div class="note">${n>1?`<b>Memorized ${n} times.</b> `:"<b>Chosen again later.</b> "}Also in: ${prev.map(p=>`week ${p.week}, ${p.year}`).join(" · ")}</div>`:""}
+    <div class="acts">${entries[key(today.getFullYear(),curWeek())]?"":`<button class="btn gold" id="addNow">Add verse for week ${curWeek()}</button>`}<button class="btn" id="edit">Change verse</button><button class="btn danger" id="rm">${removeArm?"Tap again to remove":"Remove"}</button></div>`;
+  }else{
+    h+=`<label for="fRaw">Paste the verse</label>
+    <textarea id="fRaw" placeholder="羅八 28『paste the verse text here』">${esc(e?e.raw:"")}</textarea>
+    <div id="det" class="det"></div>
+    <div id="dup"></div>
+    <div class="acts"><button class="btn gold" id="save" disabled>Save to week ${week}</button>${e?`<button class="btn" id="cancel">Cancel</button>`:""}</div>
+    <p class="hint">Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.</p>`;
+  }
+  $("detail").innerHTML=h;
+  if(!e||editing)checkDup();
+}
+function rvLink(e){
+  if(e.bi==null)return "";
+  const u=`https://text.recoveryversion.bible/${pad(e.bi+1)}_${BOOKS[e.bi][0].replace(/ /g,"")}_${e.ch}.htm`;
+  return `<a href="${u}" target="_blank" rel="noopener" style="color:var(--gold)">Read ${esc(BOOKS[e.bi][0])} ${e.ch} in English</a>`;
+}
+function formVal(){const raw=$("fRaw").value;return {raw:raw.trim(),...parseVerse(raw)}}
+function checkDup(){
+  const f=formVal();
+  $("save").disabled=!f.raw;
+  const det=$("det");
+  if(!f.raw){det.textContent="";det.className="det";$("dup").innerHTML="";return}
+  if(f.book){det.className="det";det.innerHTML=`<span class="badge">${esc(refTxt(f))}</span>`}
+  else{det.className="det bad";det.textContent="Couldn't find a book, chapter and verse at the start. You can still save it."}
+  const id=key(year,week);const tmp={...f,year,week};
+  const prev=others(refKey(tmp),id);
+  const n=prev.filter(p=>ord(p)<ord(tmp)).length+1;
+  $("dup").innerHTML=prev.length?`<div class="note"><b>Chosen before.</b> ${esc(refTxt(tmp))} is already in ${prev.map(p=>`week ${p.week}, ${p.year}${p.saved?` (saved ${esc(fmtISO(p.saved))})`:""}`).join(" · ")}. Saving it here makes it <b>${n}x</b>.</div>`:"";
+}
+function renderHist(){
+  const q=$("search").value.trim().toLowerCase();
+  const groups={};for(const e of all()){(groups[refKey(e)]??=[]).push(e)}
+  const list=Object.values(groups).filter(g=>(refTxt(g[0])+" "+(g[0].zhRef||"")+" "+(g[0].text||"")).toLowerCase().includes(q)).sort((a,b)=>ord(b.at(-1))-ord(a.at(-1)));
+  $("hist").innerHTML=list.length?list.map(g=>`<li><span class="r">${esc(refTxt(g[0]))}${g[0].zhRef?` <span class="zhref" style="font-size:15px;margin-left:4px">${esc(g[0].zhRef)}</span>`:""}</span><span class="badge">${g.length}x</span>
+    <span class="w">${g.map(e=>`<button data-y="${e.year}" data-w="${e.week}">Week ${e.week}, ${e.year}</button>`).join(" · ")}</span></li>`).join("")
+    :`<li><p class="empty">${q?"No verse matches that search.":"No verses yet. Pick a week, paste a verse and save it."}</p></li>`;
+}
+
+/* ---- events ---- */
+/* open on this week's verse, or the latest one saved, until the person touches something */
+let touched=false;
+for(const t of ["click","input"])document.addEventListener(t,()=>{touched=true},true);
+function openAtVerse(){
+  if(touched)return;
+  const now=today.getFullYear()*100+curWeek();
+  const e=all().filter(x=>ord(x)<=now).at(-1);
+  if(e){year=e.year;week=e.week}
+}
+function showVerse(){$("detail").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+$("yPrev").onclick=()=>{year--;editing=false;render()};
+$("yNext").onclick=()=>{year++;editing=false;render()};
+$("weeks").onclick=ev=>{const b=ev.target.closest(".wk");if(!b)return;week=+b.dataset.w;editing=false;removeArm=0;render();showVerse()};
+$("hist").onclick=ev=>{const b=ev.target.closest("button[data-w]");if(!b)return;year=+b.dataset.y;week=+b.dataset.w;editing=false;render();showVerse()};
+$("search").oninput=renderHist;
+$("detail").addEventListener("input",ev=>{if(ev.target.id==="fRaw")checkDup()});
+$("detail").addEventListener("click",ev=>{
+  const t=ev.target.id;
+  if(t==="addNow"){year=today.getFullYear();week=curWeek();editing=false;removeArm=0;render();showVerse()}
+  else if(t==="edit"){editing=true;renderDetail()}
+  else if(t==="cancel"){editing=false;renderDetail()}
+  else if(t==="rm"){
+    if(removeArm){removeArm=0;del(key(year,week))}
+    else{removeArm=1;renderDetail();setTimeout(()=>{if(removeArm){removeArm=0;renderDetail()}},3000)}
+  }
+  else if(t==="save"){
+    const f=formVal();if(!f.raw)return;
+    const old=entries[key(year,week)];
+    const same=old&&refKey(old)===refKey(f);
+    const e={year,week,raw:f.raw,text:f.text,zhRef:f.zhRef||"",saved:same?old.saved:localISO(new Date())};
+    if(f.book){Object.assign(e,{bi:f.bi,book:f.book,ch:f.ch,v1:f.v1,v2:f.v2||""})}
+    put(e);editing=false;renderDetail();
+  }
+});
+
+$("bkShow").onclick=()=>{$("bkText").value=JSON.stringify(Object.values(entries));$("bkMsg").textContent=Object.keys(entries).length+" verses in this backup."};
+$("bkCopy").onclick=async()=>{$("bkShow").onclick();try{await navigator.clipboard.writeText($("bkText").value);$("bkMsg").textContent="Backup copied. Paste it somewhere safe or into Restore on your other device."}catch(e){$("bkText").select();$("bkMsg").textContent="Couldn't copy automatically: the text is selected, copy it by hand."}};
+$("bkRestore").onclick=async()=>{
+  let list;try{list=JSON.parse($("bkText").value);if(!Array.isArray(list))list=Object.values(list)}catch(e){$("bkMsg").textContent="That doesn't look like backup text from this app.";return}
+  const ok=list.filter(e=>e&&Number.isInteger(e.year)&&Number.isInteger(e.week)&&e.week>=1&&e.week<=52&&(e.raw||e.text||e.book));
+  for(const e of ok){const c={};for(const k of ["year","week","raw","text","zhRef","saved","bi","book","ch","v1","v2"])if(e[k]!=null)c[k]=e[k];await put(c)}
+  $("bkMsg").textContent=ok.length?ok.length+" verses restored.":"No verses found in that text.";
+};
+
+/* ---- boot ---- */
+entries=local.load();openAtVerse();render();
+setStatus("Saved on this device only.");
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const [db,user]=await Promise.all([c.use("db"),c.use("user")]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const col=db.collection("data/users/"+uid);
+    const timer=setTimeout(()=>setStatus("Your account is slow to answer; showing verses saved on this device."),10000);
+    col.onSnapshot(snap=>{
+      clearTimeout(timer);
+      const docs=snap?.docs??snap??[];const next={};
+      for(const d of docs){const v=typeof d.data==="function"?d.data():(d.data??d);if(v&&v.year&&v.week)next[d.id??key(v.year,v.week)]=v}
+      const firstSync=!store;store={col};
+      if(firstSync&&!Object.keys(next).length&&Object.keys(entries).length){
+        for(const [id,v] of Object.entries(entries))col.doc(id).set(v).catch(()=>{});
+      }else entries=next;
+      if(firstSync)openAtVerse();
+      setStatus("Saved to your Claude account, so it is the same on your phone and computer.");
+      render();
+    },err=>{clearTimeout(timer);setStatus("Could not reach your account ("+(err?.message||"error")+"); saving on this device.")});
+  }catch(err){setStatus("Saving on this device only.")}
+})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+}
+</script>
+</body>
+</html>
