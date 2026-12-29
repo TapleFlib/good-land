@@ -29,13 +29,13 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-h1,h2,.ref{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1,h2,.ref{font-family:Marcellus,"Noto Serif TC",serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
 h1{font-size:clamp(28px,4vw,40px)}
 h2{font-size:22px;margin-bottom:12px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .sub{margin:4px 0 0;color:var(--mute)}
 .year{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
-.year b{font-family:Marcellus,serif;font-size:24px;font-weight:400;min-width:72px;text-align:center}
+.year b{font-family:Marcellus,"Noto Serif TC",serif;font-size:24px;font-weight:400;min-width:72px;text-align:center}
 button,select,input,textarea{font:inherit;color:inherit}
 .ib{width:44px;height:44px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-size:20px}
 .ib:hover{background:var(--cell)}
@@ -65,7 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .vtext{font-family:"Noto Serif TC","PMingLiU","Songti TC",serif;font-size:19px;line-height:1.75;margin:12px 0 0;white-space:pre-wrap}
 .zhref{font-family:"Noto Serif TC","PMingLiU",serif;color:var(--mute);font-size:17px;margin-left:10px}
 .det{margin-top:10px;font-size:15px;color:var(--mute)}
-.det .badge{font-family:Marcellus,serif;font-size:16px;font-weight:400;padding:0 12px}
+.det .badge{font-family:Marcellus,"Noto Serif TC",serif;font-size:16px;font-weight:400;padding:0 12px}
 .det.bad{color:var(--c10)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--mute);font-size:15px}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:28px;padding:0 9px;border-radius:14px;background:var(--goldbg);color:var(--gold);font-weight:700;border:1px solid var(--gold)}
@@ -88,7 +88,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 .hist{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
 .hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
 .hist li:first-child{border-top:0}
-.hist .r{font-family:Marcellus,serif;font-size:18px}
+.hist .r{font-family:Marcellus,"Noto Serif TC",serif;font-size:18px}
 .hist .w{grid-column:1/-1;color:var(--mute);font-size:14px}
 .hist button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 .status{color:var(--mute);font-size:13px;margin-top:18px}
@@ -109,12 +109,13 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 .who{display:flex;gap:10px;align-items:center}
 .who>div:last-child{line-height:1.3}
 .who small{color:var(--mute);font-size:14px;display:block}
-.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cell);border:1px solid var(--line);font-family:Marcellus,serif;font-size:18px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cell);border:1px solid var(--line);font-family:Marcellus,"Noto Serif TC",serif;font-size:18px}
 .av.on{border:2px solid var(--gold)}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 4px;margin-top:14px}
 .week div{display:grid;justify-items:center;gap:3px;font-size:13px;color:var(--mute);text-align:center}
 .week .av.on+span{color:var(--ink)}
-.post .pr{font-family:Marcellus,serif;font-size:26px;line-height:1.2;margin:14px 0 6px!important}
+.post .pr{font-family:Marcellus,"Noto Serif TC",serif;font-size:26px;line-height:1.2;margin:14px 0 6px!important}
+#group .vtext{margin:8px 0 14px}
 .post .th{font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row .btn{padding:0 14px}
@@ -133,7 +134,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 .chk input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--gold)}
 .mem{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .mem:first-of-type{border-top:0}
-.code{font-family:Marcellus,serif;font-size:28px;letter-spacing:.06em}
+.code{font-family:Marcellus,"Noto Serif TC",serif;font-size:28px;letter-spacing:.06em}
 #group ul{margin:0 0 12px;padding-left:20px}
 #group h3{font:400 20px/1.2 Marcellus,serif;margin:0 0 10px}
 #group textarea{min-height:88px;font-family:"Source Sans 3",sans-serif}
@@ -147,6 +148,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
 <main class="band"><div class="wrap">
   <div class="top">
     <div><h1>The Good Land</h1><p class="sub">Weekly verse memory</p></div>
+    <button class="btn" id="langBtn"></button>
   </div>
   <div id="group" hidden></div>
   <div id="mine">
@@ -168,7 +170,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
       <ul class="hist" id="hist"></ul>
     </section>
   <details class="card" id="bk" style="margin-top:18px">
-    <summary style="cursor:pointer;font-family:Marcellus,serif;font-size:20px;min-height:32px">Backup and restore</summary>
+    <summary style="cursor:pointer;font-family:Marcellus,'Noto Serif TC',serif;font-size:20px;min-height:32px">Backup and restore</summary>
     <p class="hint">Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.</p>
     <div class="acts"><button class="btn gold" id="bkSave">Save backup file</button><button class="btn" id="bkOpen">Restore from file</button></div>
     <input type="file" id="bkFile" accept=".txt,.json,text/plain" aria-label="Backup file" hidden>
@@ -181,13 +183,13 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
     </details>
   </details>
   <details class="card" id="help" style="margin-top:14px">
-    <summary style="cursor:pointer;font-family:Marcellus,serif;font-size:20px;min-height:32px">Help and updates</summary>
+    <summary style="cursor:pointer;font-family:Marcellus,'Noto Serif TC',serif;font-size:20px;min-height:32px">Help and updates</summary>
     <p class="hint"><b>Save a verse:</b> choose a week, paste the verse with its reference first, then tap Save.</p>
     <p class="hint"><b>2x:</b> you saved the same verse in another week too.</p>
     <p class="hint"><b>Changing phones:</b> your verses stay on this phone, so save a backup file above and open it on the new one.</p>
     <p class="hint"><b>Updates:</b> when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.</p>
     <div class="acts"><button class="btn" id="upCheck">Check for updates</button></div>
-    <p class="hint" id="upMsg" aria-live="polite">Version 3055e59abf</p>
+    <p class="hint" id="upMsg" aria-live="polite"></p>
   </details>
   <p class="status" id="status">Loading your verses…</p>
 </div>
@@ -204,8 +206,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const today=new Date();
 const pad=n=>String(n).padStart(2,"0");
 const localISO=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const fmtISO=s=>{const [y,m,d]=String(s).split("-").map(Number);return y?MON[m-1]+" "+d+", "+y:""};
-const fmtD=d=>MON[d.getMonth()]+" "+d.getDate();
+/* L`…` gives the text in the chosen language; the website build fills TW (lang/), otherwise it stays English. Only the app's own words change, never verses, references or anything people write */
+let zh=false,TW={};const onLang=[];
+const tr=k=>zh&&TW[k]||k;
+const L=(s,...v)=>{let i=0;return tr(s.join("{}")).replace(/\{(\d*)\}/g,(m,d)=>v[d===""?i++:d])};
+const fmtISO=s=>{const [y,m,d]=String(s).split("-").map(Number);return y?zh?y+"年"+m+"月"+d+"日":MON[m-1]+" "+d+", "+y:""};
+const fmtD=d=>zh?(d.getMonth()+1)+"月"+d.getDate()+"日":MON[d.getMonth()]+" "+d.getDate();
 const weekRange=(y,w)=>[new Date(y,0,1+7*(w-1)),w===52?new Date(y,11,31):new Date(y,0,7*w)];
 const curWeek=()=>{const s=new Date(today.getFullYear(),0,1);return Math.min(52,Math.floor((today-s)/864e5/7)+1)};
 
@@ -240,7 +246,7 @@ function parseVerse(raw){
   return {text:tidy(s)};
 }
 const refKey=e=>e.book?[e.book,e.ch,e.v1,e.v2||e.v1].join("|"):"txt|"+String(e.text||e.raw||"").replace(/\s+/g,"").slice(0,60);
-const refTxt=e=>e.book?e.book+" "+e.ch+":"+e.v1+(e.v2&&e.v2!==e.v1?"–"+e.v2:""):(e.zhRef||"Verse");
+const refTxt=e=>e.book?e.book+" "+e.ch+":"+e.v1+(e.v2&&e.v2!==e.v1?"–"+e.v2:""):(e.zhRef||L`Verse`);
 const ord=e=>e.year*100+e.week;
 const all=()=>Object.values(entries).sort((a,b)=>ord(a)-ord(b));
 const timesUpTo=e=>all().filter(x=>refKey(x)===refKey(e)&&ord(x)<=ord(e)).length;
@@ -253,9 +259,9 @@ const local={
   save(){try{localStorage.setItem(LS,JSON.stringify(entries))}catch(e){}}
 };
 async function put(e){const id=key(e.year,e.week);entries[id]=e;render();
-  if(store){try{await store.col.doc(id).set(e)}catch(err){setStatus("Could not save to your account: "+err.message)}}else local.save()}
+  if(store){try{await store.col.doc(id).set(e)}catch(err){setStatus(L`Could not save to your account: ${err.message}`)}}else local.save()}
 async function del(id){delete entries[id];render();
-  if(store){try{await store.col.doc(id).delete()}catch(err){setStatus("Could not remove: "+err.message)}}else local.save()}
+  if(store){try{await store.col.doc(id).delete()}catch(err){setStatus(L`Could not remove: ${err.message}`)}}else local.save()}
 function setStatus(t){$("status").textContent=t}
 
 /* ---- render ---- */
@@ -265,32 +271,32 @@ function renderTop(){
   const yr=all().filter(e=>e.year===year);
   const rep=yr.filter(e=>timesUpTo(e)>1).length;
   const uniq=new Set(all().map(refKey)).size;
-  $("stats").innerHTML=`<span><strong>${yr.length}</strong> of 52 weeks filled in ${year}</span><span><strong>${rep}</strong> repeated this year</span><span><strong>${uniq}</strong> different verses in total</span>`;
+  $("stats").innerHTML=`<span>${L`${`<strong>${yr.length}</strong>`} of 52 weeks filled in ${year}`}</span><span>${L`${`<strong>${rep}</strong>`} repeated this year`}</span><span>${L`${`<strong>${uniq}</strong>`} different verses in total`}</span>`;
 }
 function renderWeeks(){
   const cw=year===today.getFullYear()?curWeek():0;
   let h="";
   for(let w=1;w<=52;w++){const e=entries[key(year,w)];const n=e?timesUpTo(e):0;
-    h+=`<button class="wk${e?" has":""}${w===cw?" now":""}${w===week?" sel":""}" role="tab" aria-selected="${w===week}" data-w="${w}" title="Week ${w}${e?" · "+esc(refTxt(e)):""}">${n>1?`<em>${n}x</em>`:""}${w}<i></i></button>`}
+    h+=`<button class="wk${e?" has":""}${w===cw?" now":""}${w===week?" sel":""}" role="tab" aria-selected="${w===week}" data-w="${w}" title="${L`Week ${w}`}${e?" · "+esc(refTxt(e)):""}">${n>1?`<em>${n}x</em>`:""}${w}<i></i></button>`}
   $("weeks").innerHTML=h;
 }
 function renderDetail(){
   const [a,b]=weekRange(year,week);const id=key(year,week);const e=entries[id];
-  let h=`<div class="wkhead"><h2 style="margin:0">Week ${week}</h2><small>${fmtD(a)} – ${fmtD(b)}, ${year}</small></div>`;
+  let h=`<div class="wkhead"><h2 style="margin:0">${L`Week ${week}`}</h2><small>${L`${fmtD(a)} – ${fmtD(b)}, ${year}`}</small></div>`;
   if(e&&!editing){
     const n=timesUpTo(e);const prev=others(refKey(e),id);
     h+=`<p><span class="ref">${esc(refTxt(e))}</span>${e.zhRef?`<span class="zhref">${esc(e.zhRef)}</span>`:""}</p>
     ${e.text?`<p class="vtext">${esc(e.text)}</p>`:""}
-    <div class="meta"><span class="badge" title="Times memorized">${n}x</span><span>${e.saved?"Saved "+esc(fmtISO(e.saved)):"Date not noted"}</span>${rvLink(e)}</div>
-    ${prev.length?`<div class="note">${n>1?`<b>Memorized ${n} times.</b> `:"<b>Chosen again later.</b> "}Also in: ${prev.map(p=>`week ${p.week}, ${p.year}`).join(" · ")}</div>`:""}
-    <div class="acts">${entries[key(today.getFullYear(),curWeek())]?"":`<button class="btn gold" id="addNow">Add verse for week ${curWeek()}</button>`}${e.book?`<button class="btn" id="shareGrp">Share with group</button>`:""}<button class="btn" id="edit">Change verse</button><button class="btn danger" id="rm">${removeArm?"Tap again to remove":"Remove"}</button></div>`;
+    <div class="meta"><span class="badge" title="${L`Times memorized`}">${n}x</span><span>${e.saved?L`Saved ${esc(fmtISO(e.saved))}`:L`Date not noted`}</span>${rvLink(e)}</div>
+    ${prev.length?`<div class="note">${n>1?`<b>${L`Memorized ${n} times.`}</b> `:`<b>${L`Chosen again later.`}</b> `}${L`Also in: ${prev.map(p=>L`week ${p.week}, ${p.year}`).join(" · ")}`}</div>`:""}
+    <div class="acts">${entries[key(today.getFullYear(),curWeek())]?"":`<button class="btn gold" id="addNow">${L`Add verse for week ${curWeek()}`}</button>`}${e.book?`<button class="btn" id="shareGrp">${L`Share with group`}</button>`:""}<button class="btn" id="edit">${L`Change verse`}</button><button class="btn danger" id="rm">${removeArm?L`Tap again to remove`:L`Remove`}</button></div>`;
   }else{
-    h+=`<label for="fRaw">Paste the verse</label>
-    <textarea id="fRaw" placeholder="羅八 28『paste the verse text here』">${esc(e?e.raw:"")}</textarea>
+    h+=`<label for="fRaw">${L`Paste the verse`}</label>
+    <textarea id="fRaw" placeholder="羅八 28『${L`paste the verse text here`}』">${esc(e?e.raw:"")}</textarea>
     <div id="det" class="det"></div>
     <div id="dup"></div>
-    <div class="acts"><button class="btn gold" id="save" disabled>Save to week ${week}</button>${e?`<button class="btn" id="cancel">Cancel</button>`:""}</div>
-    <p class="hint">Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.</p>`;
+    <div class="acts"><button class="btn gold" id="save" disabled>${L`Save to week ${week}`}</button>${e?`<button class="btn" id="cancel">${L`Cancel`}</button>`:""}</div>
+    <p class="hint">${L`Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.`}</p>`;
   }
   $("detail").innerHTML=h;
   if(!e||editing)checkDup();
@@ -298,7 +304,7 @@ function renderDetail(){
 function rvLink(e){
   if(e.bi==null)return "";
   const u=`https://text.recoveryversion.bible/${pad(e.bi+1)}_${BOOKS[e.bi][0].replace(/ /g,"")}_${e.ch}.htm`;
-  return `<a href="${u}" target="_blank" rel="noopener" style="color:var(--gold)">Read ${esc(BOOKS[e.bi][0])} ${e.ch} in English</a>`;
+  return `<a href="${u}" target="_blank" rel="noopener" style="color:var(--gold)">${L`Read ${esc(BOOKS[e.bi][0])} ${e.ch} in English`}</a>`;
 }
 function formVal(){const raw=$("fRaw").value;return {raw:raw.trim(),...parseVerse(raw)}}
 function checkDup(){
@@ -307,19 +313,19 @@ function checkDup(){
   const det=$("det");
   if(!f.raw){det.textContent="";det.className="det";$("dup").innerHTML="";return}
   if(f.book){det.className="det";det.innerHTML=`<span class="badge">${esc(refTxt(f))}</span>`}
-  else{det.className="det bad";det.textContent="Couldn't find a book, chapter and verse at the start. You can still save it."}
+  else{det.className="det bad";det.textContent=L`Couldn't find a book, chapter and verse at the start. You can still save it.`}
   const id=key(year,week);const tmp={...f,year,week};
   const prev=others(refKey(tmp),id);
   const n=prev.filter(p=>ord(p)<ord(tmp)).length+1;
-  $("dup").innerHTML=prev.length?`<div class="note"><b>Chosen before.</b> ${esc(refTxt(tmp))} is already in ${prev.map(p=>`week ${p.week}, ${p.year}${p.saved?` (saved ${esc(fmtISO(p.saved))})`:""}`).join(" · ")}. Saving it here makes it <b>${n}x</b>.</div>`:"";
+  $("dup").innerHTML=prev.length?`<div class="note"><b>${L`Chosen before.`}</b> ${L`${esc(refTxt(tmp))} is already in ${prev.map(p=>{const t=L`week ${p.week}, ${p.year}`;return p.saved?L`${t} (saved ${esc(fmtISO(p.saved))})`:t}).join(" · ")}. Saving it here makes it ${`<b>${n}x</b>`}.`}</div>`:"";
 }
 function renderHist(){
   const q=$("search").value.trim().toLowerCase();
   const groups={};for(const e of all()){(groups[refKey(e)]??=[]).push(e)}
   const list=Object.values(groups).filter(g=>(refTxt(g[0])+" "+(g[0].zhRef||"")+" "+(g[0].text||"")).toLowerCase().includes(q)).sort((a,b)=>ord(b.at(-1))-ord(a.at(-1)));
   $("hist").innerHTML=list.length?list.map(g=>`<li><span class="r">${esc(refTxt(g[0]))}${g[0].zhRef?` <span class="zhref" style="font-size:15px;margin-left:4px">${esc(g[0].zhRef)}</span>`:""}</span><span class="badge">${g.length}x</span>
-    <span class="w">${g.map(e=>`<button data-y="${e.year}" data-w="${e.week}">Week ${e.week}, ${e.year}</button>`).join(" · ")}</span></li>`).join("")
-    :`<li><p class="empty">${q?"No verse matches that search.":"No verses yet. Pick a week, paste a verse and save it."}</p></li>`;
+    <span class="w">${g.map(e=>`<button data-y="${e.year}" data-w="${e.week}">${L`Week ${e.week}, ${e.year}`}</button>`).join(" · ")}</span></li>`).join("")
+    :`<li><p class="empty">${q?L`No verse matches that search.`:L`No verses yet. Pick a week, paste a verse and save it.`}</p></li>`;
 }
 
 /* ---- events ---- */
@@ -358,18 +364,38 @@ $("detail").addEventListener("click",ev=>{
   }
 });
 
-$("bkShow").onclick=()=>{$("bkText").value=JSON.stringify(Object.values(entries));$("bkMsg").textContent=Object.keys(entries).length+" verses in this backup."};
-$("bkCopy").onclick=async()=>{$("bkShow").onclick();try{await navigator.clipboard.writeText($("bkText").value);$("bkMsg").textContent="Backup copied. Paste it somewhere safe or into Restore on your other device."}catch(e){$("bkText").select();$("bkMsg").textContent="Couldn't copy automatically: the text is selected, copy it by hand."}};
+$("bkShow").onclick=()=>{$("bkText").value=JSON.stringify(Object.values(entries));$("bkMsg").textContent=L`${Object.keys(entries).length} verses in this backup.`};
+$("bkCopy").onclick=async()=>{$("bkShow").onclick();try{await navigator.clipboard.writeText($("bkText").value);$("bkMsg").textContent=L`Backup copied. Paste it somewhere safe or into Restore on your other device.`}catch(e){$("bkText").select();$("bkMsg").textContent=L`Couldn't copy automatically: the text is selected, copy it by hand.`}};
 $("bkRestore").onclick=async()=>{
-  let list;try{list=JSON.parse($("bkText").value);if(!Array.isArray(list))list=Object.values(list)}catch(e){$("bkMsg").textContent="That doesn't look like backup text from this app.";return}
+  let list;try{list=JSON.parse($("bkText").value);if(!Array.isArray(list))list=Object.values(list)}catch(e){$("bkMsg").textContent=L`That doesn't look like backup text from this app.`;return}
   const ok=list.filter(e=>e&&Number.isInteger(e.year)&&Number.isInteger(e.week)&&e.week>=1&&e.week<=52&&(e.raw||e.text||e.book));
   for(const e of ok){const c={};for(const k of ["year","week","raw","text","zhRef","saved","bi","book","ch","v1","v2"])if(e[k]!=null)c[k]=e[k];await put(c)}
-  $("bkMsg").textContent=ok.length?ok.length+" verses restored.":"No verses found in that text.";
+  $("bkMsg").textContent=ok.length?L`${ok.length} verses restored.`:L`No verses found in that text.`;
 };
 
+/* ---- language: English or Traditional Chinese. Fixed text is swapped here; the rest goes through L`…` ---- */
+TW={"Weekly verse memory":"每週背經","Choose a week":"選擇週次","Year":"年份","Previous year":"上一年","Next year":"下一年","Weeks of the year":"全年週次","Verse saved":"已存經節","This week":"本週","2x = memorized again":"2x＝再次背誦","All memorized verses":"所有背過的經節","Search, e.g. John 3":"搜尋，例如：John 3","Search verses":"搜尋經節","Backup and restore":"備份與還原","Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.":"把所有經節存成一個文字檔。換新手機時，在這裡開啟該檔案就能還原。還原會加到現有內容中；若某週已有經節，會被檔案中的取代。","Save backup file":"儲存備份檔","Restore from file":"從檔案還原","Backup file":"備份檔","Copy and paste instead":"改用複製貼上","Show backup":"顯示備份","Copy backup":"複製備份","Backup or restore text":"備份或還原文字","Backup text appears here, or paste backup text to restore":"備份文字會顯示在這裡，也可以貼上備份文字來還原","Restore from pasted text":"用貼上的文字還原","Help and updates":"說明與更新","Save a verse:":"儲存經節：","choose a week, paste the verse with its reference first, then tap Save.":"選擇週次，貼上經節（開頭要有出處），再點「儲存」。","2x:":"2x：","you saved the same verse in another week too.":"表示你在別週也存過同一節。","Changing phones:":"換手機：","your verses stay on this phone, so save a backup file above and open it on the new one.":"經節只存在這支手機裡，請先在上方儲存備份檔，再到新手機上開啟。","Updates:":"更新：","when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.":"有新版本時，App 會先詢問你。點「更新」即可取得，或點「稍後」暫時保留目前版本。你的經節都會保留。","Check for updates":"檢查更新","Later":"稍後","Update":"更新","My verses":"我的經節","Group":"小組","Main":"主選單","Verse":"經節","Could not save to your account: {}":"無法存到你的帳號：{}","Could not remove: {}":"無法移除：{}","{} of 52 weeks filled in {}":"{1} 年已存 {0}／52 週","{} repeated this year":"今年重複 {} 節","{} different verses in total":"共 {} 節不同經節","Week {}":"第 {} 週","Week {}, {}":"{1} 年第 {0} 週","week {}, {}":"{1} 年第 {0} 週","{} – {}, {}":"{2}年{0} – {1}","Times memorized":"背誦次數","Saved {}":"{} 儲存","Date not noted":"未記錄日期","Memorized {} times.":"已背過 {} 次。","Chosen again later.":"之後又選過。","Also in: {}":"也在：{}","Add verse for week {}":"新增第 {} 週經節","Change verse":"更改經節","Tap again to remove":"再點一次以移除","Remove":"移除","Paste the verse":"貼上經節","paste the verse text here":"在這裡貼上經文","Save to week {}":"儲存到第 {} 週","Cancel":"取消","Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.":"開頭請寫書卷、章、節，例如：羅八 28 或 詩一一九 105。App 會自動辨認出處，並記錄儲存日期。","Read {} {} in English":"閱讀英文 {0} 第 {1} 章","Couldn't find a book, chapter and verse at the start. You can still save it.":"開頭找不到書卷、章、節，但仍可儲存。","Chosen before.":"以前選過。","{} is already in {}. Saving it here makes it {}.":"{0} 已在{1}。存在這裡就是 {2}。","{} (saved {})":"{0}（{1} 儲存）","No verse matches that search.":"找不到符合的經節。","No verses yet. Pick a week, paste a verse and save it.":"還沒有經節。請選擇週次，貼上經節並儲存。","{} verses in this backup.":"這份備份有 {} 節經節。","Backup copied. Paste it somewhere safe or into Restore on your other device.":"已複製備份。請貼到安全的地方，或貼到另一台裝置上還原。","Couldn't copy automatically: the text is selected, copy it by hand.":"無法自動複製。文字已選取，請手動複製。","That doesn't look like backup text from this app.":"這不像是本 App 的備份內容。","{} verses restored.":"已還原 {} 節經節。","No verses found in that text.":"內容中找不到經節。","Saved on this device only.":"只儲存在這台裝置上。","Your account is slow to answer; showing verses saved on this device.":"帳號回應較慢，先顯示這台裝置上的經節。","Saved to your Claude account, so it is the same on your phone and computer.":"已存到你的 Claude 帳號，手機和電腦會同步。","Could not reach your account ({}); saving on this device.":"無法連到你的帳號（{}），先存在這台裝置上。","Saving on this device only.":"只儲存在這台裝置上。","No verses to back up yet.":"還沒有經節可以備份。","The Good Land backup, {}":"The Good Land 備份，{}","{}, week {}: {}":"{0} 年第 {1} 週：{2}","Backup ready. Keep {} somewhere safe.":"備份完成。請把 {} 存放在安全的地方。","Backup not saved.":"備份未儲存。","Look for {} in your Downloads. Keep a copy somewhere other than this phone.":"請到「下載」資料夾找 {}，並在手機以外的地方也留一份。","Couldn't open that file.":"無法開啟該檔案。","Version {}":"版本 {}","Checking…":"檢查中…","You have the newest version ({}).":"已是最新版本（{}）。","A new version is ready. Tap Update to get it.":"有新版本了，點「更新」即可取得。","A new version is ready.":"有新版本了。","Couldn't check. Please try again with internet.":"無法檢查。請連上網路後再試。","Save what you're typing first, or tap Update again.":"請先儲存正在輸入的內容，或再點一次「更新」。","Updating…":"更新中…","Couldn't update. Please try again with internet.":"無法更新。請連上網路後再試。","Former member":"前成員","That email or password isn't right.":"電子郵件或密碼不正確。","That email address doesn't look right.":"電子郵件地址格式不正確。","That email already has an account. Choose “I have an account”.":"這個電子郵件已有帳號，請選「我已有帳號」。","Please use a longer password, at least 8 characters.":"密碼太短，請至少使用 8 個字元。","Please use a stronger password, with at least 8 characters.":"請使用更安全的密碼，至少 8 個字元。","Too many tries. Please wait a few minutes.":"嘗試次數太多，請稍等幾分鐘。","Your phone blocked the Google window. Allow pop-ups, or use your email instead.":"手機擋住了 Google 視窗。請允許彈出視窗，或改用電子郵件。","The Google window was closed before finishing.":"Google 視窗在完成前就關閉了。","Google sign-in doesn't work here. Please use your email instead.":"這裡無法使用 Google 登入，請改用電子郵件。","No internet connection. Please try again.":"沒有網路連線，請再試一次。","This web address isn't allowed to sign in yet. Tell the group owner.":"這個網址還不能登入，請告訴小組管理者。","This way of signing in isn't switched on yet. Tell the group owner.":"這種登入方式還沒開啟，請告訴小組管理者。","That isn't allowed. If you just joined or left, reopen the app and try again.":"無法執行這個動作。如果你剛加入或離開小組，請重新開啟 App 再試。","Only the owner's Google account can start the group.":"只有管理者的 Google 帳號可以建立小組。","That invite code isn't right. Check it with the group owner.":"邀請碼不正確，請向小組管理者確認。","Something went wrong. Please try again.":"出了點問題，請再試一次。","Just now":"剛剛","Today":"今天","Yesterday":"昨天","{}, {}":"{0} {1}","Members see your name, shared verses, comments and Amens.":"成員會看到你的名字、分享的經節、留言和阿們。","The group owner can also see your email, and could read anything stored in the group.":"小組管理者也會看到你的電子郵件，並能讀取小組中儲存的任何內容。","Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.":"小組資料存放在 Google Firebase。你個人的每週經節只留在手機裡，除非你分享出去。","You can delete your posts or your whole account at any time.":"你隨時可以刪除自己的分享或整個帳號。","Sign out":"登出","Opening the group…":"正在開啟小組…","Try again":"再試一次","Memorize together":"一起背經","Join your group to see each other's verse for the week, say Amen and leave a comment.":"加入小組，看彼此本週的經節，說阿們，也可以留言。","Your own weekly verses work without an account.":"不用帳號也能使用自己的每週經節。","Join or open group":"加入或開啟小組","Make an account":"建立帳號","Sign in":"登入","Continue with Google":"使用 Google 繼續","or use your email":"或使用電子郵件","Email":"電子郵件","Password":"密碼","Make account":"建立帳號","Sign in with email":"用電子郵件登入","I have an account":"我已有帳號","I'm new, make an account":"我是新朋友，建立帳號","Forgot password":"忘記密碼","Back":"返回","Not open yet":"尚未開放","The group hasn't been started.":"小組還沒有建立。","If you're the owner: your name to show":"如果你是管理者：要顯示的名字","Start the group":"建立小組","Join your group":"加入你的小組","Signed in as {}":"登入帳號：{}","Invite code":"邀請碼","Name to show":"要顯示的名字","e.g. Anna":"例如：小安","Who sees what":"誰會看到什麼","I'm 22 or older, and I've read who sees what.":"我已滿 22 歲，並已閱讀「誰會看到什麼」。","Ask to join":"申請加入","Delete my account":"刪除我的帳號","Tap again to delete":"再點一次以刪除","Waiting for approval":"等候核准","Thanks, {}. The group owner will check your request. The group opens here by itself once you're approved.":"謝謝你，{}。小組管理者會確認你的申請。核准後，小組會自動在這裡開啟。","Cancel my request":"取消申請","Our group":"我們的小組","{} of {} shared a verse":"{1} 人中有 {0} 人已分享經節","Members":"成員","({} new)":"（{} 則新通知）","Earlier week":"前一週","Later week":"後一週","A gold ring means they've shared.":"金色圓圈表示已經分享。","No verses shared yet this week.":"本週還沒有人分享經節。","No verses shared that week.":"那一週沒有人分享經節。","{} person":"{} 人","{} people":"{} 人","Back to group":"回到小組","Reported posts":"被檢舉的分享","{}, week {}":"{0}，第 {1} 週","Reported by {}":"檢舉人：{}","See post":"查看","Keep it":"保留","Waiting for you":"等你核准","(email not confirmed: check it's really them)":"（電子郵件未驗證：請確認是本人）","Approve":"核准","Decline":"拒絕","No new requests.":"沒有新的申請。","People also need your approval. Make a new code if this one gets out.":"有邀請碼的人仍需要你核准。如果邀請碼外流，請產生新的。","Make a new code":"產生新的邀請碼","In the group":"小組成員","You":"你","Group owner":"小組管理者","Tap again: removes them and their posts":"再點一次：移除此人和他的分享","Your account":"你的帳號","Leave group":"離開小組","Tap again: deletes your posts too":"再點一次：你的分享也會刪除","Share your verse":"分享你的經節","The app couldn't recognise the reference of this week's verse, so it can't be shared yet.":"App 無法辨認本週經節的出處，所以還不能分享。","You haven't saved a verse for week {} yet.":"你還沒有儲存第 {} 週的經節。","Open my verse":"開啟我的經節","Add this week's verse":"新增本週經節","Your thoughts (optional)":"你的享受（可不填）","What did you enjoy in this verse?":"你在這節經文裡享受到什麼？","The group sees the verse and your thoughts.":"小組會看到這節經文和你的享受。","This replaces the verse you shared this week, with its Amens and comments.":"這會取代你本週已分享的經節，連同其中的阿們和留言。","Share with group":"分享到小組","Amen":"阿們","Comments":"留言","Delete":"刪除","Reported":"已檢舉","Report":"檢舉","Amen from {}":"說阿們的人：{}","you":"你","This post was reported. Delete it above, or choose “Keep it” under Members.":"這則分享被檢舉了。你可以在上方刪除，或在「成員」中選「保留」。","Write a comment":"寫留言","Send":"送出","The group needs an internet connection.":"小組需要網路連線。","Type your email first, then tap Forgot password.":"請先輸入電子郵件，再點「忘記密碼」。","If that email has an account, a reset link is on its way. Check spam too.":"如果這個電子郵件有帳號，重設連結很快就會寄到。也請查看垃圾郵件。","Post deleted.":"已刪除分享。","Thanks. The group owner will look at that post.":"謝謝，小組管理者會查看這則分享。","Shared with your group.":"已分享到小組。","Removed. Make a new invite code if you don't want them to ask again.":"已移除。如果不希望對方再次申請，請產生新的邀請碼。","For safety, sign out, sign in again, then delete your account within a few minutes.":"為了安全，請先登出再登入，並在幾分鐘內刪除帳號。","Please enter the name to show.":"請輸入要顯示的名字。","Please tick the box to continue.":"請先勾選方框再繼續。"};
+{
+const fixed=[],LK="verse-memory-lang";
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+for(let n;n=walk.nextNode();){
+  if(n.nodeType===3){const t=n.data.trim();if(TW[t])fixed.push([n,"data",n.data,n.data.replace(t,()=>TW[t])])}
+  else for(const a of ["placeholder","aria-label","title"]){const t=n.getAttribute(a);if(t&&TW[t])fixed.push([n,a,t,TW[t]])}
+}
+const btn=$("langBtn");
+const swap=()=>{for(const [n,k,en,tw] of fixed)k==="data"?n.data=zh?tw:en:n.setAttribute(k,zh?tw:en);
+  document.documentElement.lang=zh?"zh-Hant-TW":"en";btn.textContent=zh?"English":"繁體中文";btn.lang=zh?"en":"zh-Hant-TW"};
+let saved=null;try{saved=localStorage.getItem(LK)}catch(e){}
+zh=saved?saved==="zh":/^zh/i.test(navigator.language||"");swap();
+btn.onclick=()=>{
+  zh=!zh;try{localStorage.setItem(LK,zh?"zh":"en")}catch(e){}
+  swap();const typed=$("fRaw")?.value;render();if(typed!=null&&$("fRaw")){$("fRaw").value=typed;checkDup()}
+  setStatus(L`Saved on this device only.`);onLang.forEach(f=>f());
+};
+}
 /* ---- boot ---- */
 entries=local.load();openAtVerse();render();
-setStatus("Saved on this device only.");
+setStatus(L`Saved on this device only.`);
 (async()=>{
   try{
     const c=window.claude;if(!c||!c.use)return;
@@ -377,7 +403,7 @@ setStatus("Saved on this device only.");
     if(!db||!user)return;
     const uid=await user.id();if(!uid)return;
     const col=db.collection("data/users/"+uid);
-    const timer=setTimeout(()=>setStatus("Your account is slow to answer; showing verses saved on this device."),10000);
+    const timer=setTimeout(()=>setStatus(L`Your account is slow to answer; showing verses saved on this device.`),10000);
     col.onSnapshot(snap=>{
       clearTimeout(timer);
       const docs=snap?.docs??snap??[];const next={};
@@ -387,10 +413,10 @@ setStatus("Saved on this device only.");
         for(const [id,v] of Object.entries(entries))col.doc(id).set(v).catch(()=>{});
       }else entries=next;
       if(firstSync)openAtVerse();
-      setStatus("Saved to your Claude account, so it is the same on your phone and computer.");
+      setStatus(L`Saved to your Claude account, so it is the same on your phone and computer.`);
       render();
-    },err=>{clearTimeout(timer);setStatus("Could not reach your account ("+(err?.message||"error")+"); saving on this device.")});
-  }catch(err){setStatus("Saving on this device only.")}
+    },err=>{clearTimeout(timer);setStatus(L`Could not reach your account (${err?.message||"error"}); saving on this device.`)});
+  }catch(err){setStatus(L`Saving on this device only.`)}
 })();
 /* ---- group: sign-in, shared verses, Amens, comments, owner tools (Firebase) ---- */
 (()=>{
@@ -402,7 +428,7 @@ const wkOf=(y,w)=>y+"-"+pad(w),thisWk=()=>wkOf(new Date().getFullYear(),curWeek(
 const S={view:"load",user:null,owner:null,name:"",members:new Map(),reqs:[],reports:[],code:"",posts:[],amens:[],cms:[],wk:thisWk(),open:{},f:{},pick:null,compose:false,arm:"",err:"",msg:"",busy:false,ready:false};
 let F=null,offs=[],wkOffs=[],baseOffs=[];
 const isOwner=()=>!!S.user&&S.owner===S.user.uid;
-const nameOf=u=>S.members.get(u)||"Former member";
+const nameOf=u=>S.members.get(u)||L`Former member`;
 const val=id=>S.f[id]??"";
 
 /* ---- connection ---- */
@@ -471,7 +497,8 @@ async function wipePerson(uid){
 /* ---- messages ---- */
 const MSG={"auth/invalid-credential":"That email or password isn't right.","auth/invalid-email":"That email address doesn't look right.","auth/email-already-in-use":"That email already has an account. Choose “I have an account”.","auth/weak-password":"Please use a longer password, at least 8 characters.","auth/password-does-not-meet-requirements":"Please use a stronger password, with at least 8 characters.","auth/too-many-requests":"Too many tries. Please wait a few minutes.","auth/popup-blocked":"Your phone blocked the Google window. Allow pop-ups, or use your email instead.","auth/popup-closed-by-user":"The Google window was closed before finishing.","auth/cancelled-popup-request":"","auth/operation-not-supported-in-this-environment":"Google sign-in doesn't work here. Please use your email instead.","auth/network-request-failed":"No internet connection. Please try again.","auth/unauthorized-domain":"This web address isn't allowed to sign in yet. Tell the group owner.","auth/operation-not-allowed":"This way of signing in isn't switched on yet. Tell the group owner.","unavailable":"No internet connection. Please try again.","permission-denied":"That isn't allowed. If you just joined or left, reopen the app and try again."};
 MSG["auth/wrong-password"]=MSG["auth/user-not-found"]=MSG["auth/invalid-credential"];
-const say=e=>MSG[e?.code]??"Something went wrong. Please try again."+(e?.code?` (${e.code})`:"");
+const say=e=>e?.code in MSG?tr(MSG[e.code]):L`Something went wrong. Please try again.`+(e?.code?` (${e.code})`:"");
+onLang.push(()=>{S.err=S.msg="";draw()});
 async function run(fn){if(S.busy)return;S.busy=true;S.err="";S.msg="";draw();try{await fn()}catch(e){S.err=say(e);console.warn(e?.code||e)}S.busy=false;draw()}
 
 /* ---- screens ---- */
@@ -480,46 +507,47 @@ const two=(id,a,b)=>S.arm===id?b:a;
 const dis=()=>S.busy?" disabled":"";
 const errs=()=>(S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:"")+(S.msg?`<div class="flag" role="status" style="margin:0 0 14px">${esc(S.msg)}</div>`:"");
 const inp=(id,label,more="")=>`<div><label for="${id}">${label}</label><input id="${id}" value="${esc(val(id))}" ${more}></div>`;
-const when=t=>{const x=t?.toDate?.();if(!x)return "Just now";const days=Math.round((new Date(new Date().toDateString())-new Date(x.toDateString()))/864e5),h=x.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});return (days<=0?"Today":days===1?"Yesterday":fmtD(x))+", "+h};
-const PRIV=`<ul><li>Members see your name, shared verses, comments and Amens.</li><li>The group owner can also see your email, and could read anything stored in the group.</li><li>Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.</li><li>You can delete your posts or your whole account at any time.</li></ul>`;
-const out=`<button class="lk" data-a="out">Sign out</button>`;
+const when=t=>{const x=t?.toDate?.();if(!x)return L`Just now`;const days=Math.round((new Date(new Date().toDateString())-new Date(x.toDateString()))/864e5),h=x.toLocaleTimeString(zh?"zh-TW":[],{hour:"numeric",minute:"2-digit"});const d=days<=0?L`Today`:days===1?L`Yesterday`:fmtD(x);return L`${d}, ${h}`};
+const PRIV=()=>`<ul><li>${L`Members see your name, shared verses, comments and Amens.`}</li><li>${L`The group owner can also see your email, and could read anything stored in the group.`}</li><li>${L`Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.`}</li><li>${L`You can delete your posts or your whole account at any time.`}</li></ul>`;
+const out=()=>`<button class="lk" data-a="out">${L`Sign out`}</button>`;
 const V={
-load:()=>`<section class="card"><p class="empty">${S.err?esc(S.err):"Opening the group…"}</p>${S.err?`<div class="acts"><button class="btn" data-a="retry">Try again</button></div>`:""}</section>`,
-intro:()=>`<section class="card step"><h2>Memorize together</h2><p>Join your group to see each other's verse for the week, say Amen and leave a comment.</p><p class="hint" style="margin:0">Your own weekly verses work without an account.</p><button class="btn gold" data-a="go" data-v="signin">Join or open group</button></section>`,
-signin:()=>`<section class="card step"><h2>${S.mk?"Make an account":"Sign in"}</h2>${errs()}<button class="btn gold" data-a="google"${dis()}>Continue with Google</button><div class="or">or use your email</div>
-  <form class="step" data-f="mail">${inp("gE","Email",'type="email" autocomplete="email" required')}${`<div><label for="gP">Password</label><input id="gP" type="password" autocomplete="${S.mk?"new-password":"current-password"}" minlength="${S.mk?8:1}" required></div>`}
-  <button class="btn"${dis()}>${S.mk?"Make account":"Sign in with email"}</button></form>
-  <div class="row"><button class="lk" data-a="mk">${S.mk?"I have an account":"I'm new, make an account"}</button>${S.mk?"":`<button class="lk" data-a="forgot"${dis()}>Forgot password</button>`}</div><button class="lk" data-a="go" data-v="intro">Back</button></section>`,
-start:()=>`<section class="card step"><h2>Not open yet</h2><p>The group hasn't been started.</p>${errs()}<form class="step" data-f="start">${inp("gN","If you're the owner: your name to show",'maxlength="30" autocomplete="off" required')}<button class="btn gold"${dis()}>Start the group</button></form>${out}</section>`,
-code:()=>`<section class="card"><form class="step" data-f="join"><h2>Join your group</h2><p class="hint" style="margin:0">Signed in as ${esc(S.user.email)}</p>${inp("gC","Invite code",'autocomplete="off" autocapitalize="characters" required')}${inp("gN","Name to show",'maxlength="30" autocomplete="off" placeholder="e.g. Anna" required')}
-  <div><h3>Who sees what</h3>${PRIV}</div><label class="chk"><input type="checkbox" id="gA"${S.f.gA?" checked":""}><span>I'm 22 or older, and I've read who sees what.</span></label>${errs()}<button class="btn gold"${dis()}>Ask to join</button></form><div class="row">${out}<button class="lk" data-a="delacc">${two("delacc","Delete my account","Tap again to delete")}</button></div></section>`,
-wait:()=>`<section class="card step"><h2>Waiting for approval</h2><p>Thanks, ${esc(S.askName||"")}. The group owner will check your request. The group opens here by itself once you're approved.</p>${errs()}<button class="btn" data-a="unask"${dis()}>Cancel my request</button>${out}</section>`,
+load:()=>`<section class="card"><p class="empty">${S.err?esc(S.err):L`Opening the group…`}</p>${S.err?`<div class="acts"><button class="btn" data-a="retry">${L`Try again`}</button></div>`:""}</section>`,
+intro:()=>`<section class="card step"><h2>${L`Memorize together`}</h2><p>${L`Join your group to see each other's verse for the week, say Amen and leave a comment.`}</p><p class="hint" style="margin:0">${L`Your own weekly verses work without an account.`}</p><button class="btn gold" data-a="go" data-v="signin">${L`Join or open group`}</button></section>`,
+signin:()=>`<section class="card step"><h2>${S.mk?L`Make an account`:L`Sign in`}</h2>${errs()}<button class="btn gold" data-a="google"${dis()}>${L`Continue with Google`}</button><div class="or">${L`or use your email`}</div>
+  <form class="step" data-f="mail">${inp("gE",L`Email`,'type="email" autocomplete="email" required')}${`<div><label for="gP">${L`Password`}</label><input id="gP" type="password" autocomplete="${S.mk?"new-password":"current-password"}" minlength="${S.mk?8:1}" required></div>`}
+  <button class="btn"${dis()}>${S.mk?L`Make account`:L`Sign in with email`}</button></form>
+  <div class="row"><button class="lk" data-a="mk">${S.mk?L`I have an account`:L`I'm new, make an account`}</button>${S.mk?"":`<button class="lk" data-a="forgot"${dis()}>${L`Forgot password`}</button>`}</div><button class="lk" data-a="go" data-v="intro">${L`Back`}</button></section>`,
+start:()=>`<section class="card step"><h2>${L`Not open yet`}</h2><p>${L`The group hasn't been started.`}</p>${errs()}<form class="step" data-f="start">${inp("gN",L`If you're the owner: your name to show`,'maxlength="30" autocomplete="off" required')}<button class="btn gold"${dis()}>${L`Start the group`}</button></form>${out()}</section>`,
+code:()=>`<section class="card"><form class="step" data-f="join"><h2>${L`Join your group`}</h2><p class="hint" style="margin:0">${L`Signed in as ${esc(S.user.email)}`}</p>${inp("gC",L`Invite code`,'autocomplete="off" autocapitalize="characters" required')}${inp("gN",L`Name to show`,`maxlength="30" autocomplete="off" placeholder="${L`e.g. Anna`}" required`)}
+  <div><h3>${L`Who sees what`}</h3>${PRIV()}</div><label class="chk"><input type="checkbox" id="gA"${S.f.gA?" checked":""}><span>${L`I'm 22 or older, and I've read who sees what.`}</span></label>${errs()}<button class="btn gold"${dis()}>${L`Ask to join`}</button></form><div class="row">${out()}<button class="lk" data-a="delacc">${two("delacc",L`Delete my account`,L`Tap again to delete`)}</button></div></section>`,
+wait:()=>`<section class="card step"><h2>${L`Waiting for approval`}</h2><p>${L`Thanks, ${esc(S.askName||"")}. The group owner will check your request. The group opens here by itself once you're approved.`}</p>${errs()}<button class="btn" data-a="unask"${dis()}>${L`Cancel my request`}</button>${out()}</section>`,
 feed:()=>{
   const [y,w]=S.wk.split("-").map(Number),now=S.wk===thisWk(),did=new Set(S.posts.map(p=>p.uid)),ppl=[...S.members].sort((a,b)=>(b[0]===S.user.uid)-(a[0]===S.user.uid)||a[1].localeCompare(b[1]));
   const [a,b]=weekRange(y,w),news=isOwner()?S.reqs.length+S.reports.length:0;
-  return `<div class="gh"><h2>Our group<small>${ppl.filter(x=>did.has(x[0])).length} of ${ppl.length} shared a verse</small></h2><button class="btn" data-a="go" data-v="members">Members${news?` (${news} new)`:""}</button></div>${errs()}
-  <section class="card"><div class="gh" style="margin:0"><h3 style="margin:0">Week ${w}<small>${fmtD(a)} – ${fmtD(b)}, ${y}</small></h3><div class="row"><button class="ib" data-a="wk" data-d="-1" aria-label="Earlier week">‹</button><button class="ib" data-a="wk" data-d="1" aria-label="Later week"${now?" disabled style=\"opacity:.3\"":""}>›</button></div></div>
-  <div class="week">${ppl.map(([u,n])=>`<div>${av(n,did.has(u))}<span>${esc(n)}</span></div>`).join("")}</div><p class="hint" style="margin:12px 0 0">A gold ring means they've shared.</p></section>
-  ${now?composer(did):""}${S.posts.map(post).join("")||`<section class="card"><p class="empty">No verses shared ${now?"yet this week":"that week"}.</p></section>`}`},
-members:()=>`<div class="gh"><h2>Members<small>${S.members.size} ${S.members.size===1?"person":"people"}</small></h2><button class="btn" data-a="go" data-v="feed">Back to group</button></div>${errs()}
-  ${isOwner()?`${S.reports.length?`<section class="card"><h3>Reported posts</h3>${S.reports.map(r=>{const [u,wk]=r.pid.split("_");return `<div class="mem"><div>${esc(nameOf(u))}, week ${+wk.split("-")[1]}<br><small class="hint">Reported by ${esc(nameOf(r.uid))}</small></div><div class="row"><button class="btn" data-a="see" data-w="${esc(wk)}">See post</button><button class="lk" data-a="keep" data-i="${esc(r.id)}">Keep it</button></div></div>`}).join("")}</section>`:""}
-  <section class="card"><h3>Waiting for you</h3>${S.reqs.map(p=>`<div class="mem"><div class="who">${av(p.name)}<div>${esc(p.name)}<small>${esc(p.email)}${p.verified?"":" (email not confirmed: check it's really them)"}</small></div></div><div class="row"><button class="btn gold" data-a="ok" data-i="${esc(p.id)}"${dis()}>Approve</button><button class="btn" data-a="no" data-i="${esc(p.id)}"${dis()}>Decline</button></div></div>`).join("")||`<p class="empty">No new requests.</p>`}</section>
-  <section class="card"><h3>Invite code</h3><p class="code">${esc(S.code)}</p><p class="hint">People also need your approval. Make a new code if this one gets out.</p><button class="btn" data-a="newcode"${dis()}>Make a new code</button></section>`:""}
-  <section class="card"><h3>In the group</h3>${[...S.members].sort((a,b)=>a[1].localeCompare(b[1])).map(([u,n])=>`<div class="mem"><div class="who">${av(n)}<div>${esc(n)}${u===S.user.uid||u===S.owner?`<small>${[u===S.user.uid?"You":"",u===S.owner?"Group owner":""].filter(Boolean).join(", ")}</small>`:""}</div></div>${isOwner()&&u!==S.user.uid?`<button class="lk" data-a="kick" data-i="${esc(u)}">${two("kick"+u,"Remove","Tap again: removes them and their posts")}</button>`:""}</div>`).join("")}</section>
-  <section class="card"><h3>Your account</h3><p class="hint" style="margin:0 0 10px">Signed in as ${esc(S.user.email)}</p>${PRIV}<div class="row"><button class="btn" data-a="out">Sign out</button>${isOwner()?"":`<button class="btn" data-a="leave"${dis()}>${two("leave","Leave group","Tap again: deletes your posts too")}</button><button class="btn danger" data-a="delacc"${dis()}>${two("delacc","Delete my account","Tap again: deletes your posts too")}</button>`}</div></section>`};
+  return `<div class="gh"><h2>${L`Our group`}<small>${L`${ppl.filter(x=>did.has(x[0])).length} of ${ppl.length} shared a verse`}</small></h2><button class="btn" data-a="go" data-v="members">${L`Members`}${news?" "+L`(${news} new)`:""}</button></div>${errs()}
+  <section class="card"><div class="gh" style="margin:0"><h3 style="margin:0">${L`Week ${w}`}<small>${L`${fmtD(a)} – ${fmtD(b)}, ${y}`}</small></h3><div class="row"><button class="ib" data-a="wk" data-d="-1" aria-label="${L`Earlier week`}">‹</button><button class="ib" data-a="wk" data-d="1" aria-label="${L`Later week`}"${now?" disabled style=\"opacity:.3\"":""}>›</button></div></div>
+  <div class="week">${ppl.map(([u,n])=>`<div>${av(n,did.has(u))}<span>${esc(n)}</span></div>`).join("")}</div><p class="hint" style="margin:12px 0 0">${L`A gold ring means they've shared.`}</p></section>
+  ${now?composer(did):""}${S.posts.map(post).join("")||`<section class="card"><p class="empty">${now?L`No verses shared yet this week.`:L`No verses shared that week.`}</p></section>`}`},
+members:()=>`<div class="gh"><h2>${L`Members`}<small>${S.members.size===1?L`${S.members.size} person`:L`${S.members.size} people`}</small></h2><button class="btn" data-a="go" data-v="feed">${L`Back to group`}</button></div>${errs()}
+  ${isOwner()?`${S.reports.length?`<section class="card"><h3>${L`Reported posts`}</h3>${S.reports.map(r=>{const [u,wk]=r.pid.split("_");return `<div class="mem"><div>${L`${esc(nameOf(u))}, week ${+wk.split("-")[1]}`}<br><small class="hint">${L`Reported by ${esc(nameOf(r.uid))}`}</small></div><div class="row"><button class="btn" data-a="see" data-w="${esc(wk)}">${L`See post`}</button><button class="lk" data-a="keep" data-i="${esc(r.id)}">${L`Keep it`}</button></div></div>`}).join("")}</section>`:""}
+  <section class="card"><h3>${L`Waiting for you`}</h3>${S.reqs.map(p=>`<div class="mem"><div class="who">${av(p.name)}<div>${esc(p.name)}<small>${esc(p.email)}${p.verified?"":" "+L`(email not confirmed: check it's really them)`}</small></div></div><div class="row"><button class="btn gold" data-a="ok" data-i="${esc(p.id)}"${dis()}>${L`Approve`}</button><button class="btn" data-a="no" data-i="${esc(p.id)}"${dis()}>${L`Decline`}</button></div></div>`).join("")||`<p class="empty">${L`No new requests.`}</p>`}</section>
+  <section class="card"><h3>${L`Invite code`}</h3><p class="code">${esc(S.code)}</p><p class="hint">${L`People also need your approval. Make a new code if this one gets out.`}</p><button class="btn" data-a="newcode"${dis()}>${L`Make a new code`}</button></section>`:""}
+  <section class="card"><h3>${L`In the group`}</h3>${[...S.members].sort((a,b)=>a[1].localeCompare(b[1])).map(([u,n])=>`<div class="mem"><div class="who">${av(n)}<div>${esc(n)}${u===S.user.uid||u===S.owner?`<small>${[u===S.user.uid?L`You`:"",u===S.owner?L`Group owner`:""].filter(Boolean).join(zh?"、":", ")}</small>`:""}</div></div>${isOwner()&&u!==S.user.uid?`<button class="lk" data-a="kick" data-i="${esc(u)}">${two("kick"+u,L`Remove`,L`Tap again: removes them and their posts`)}</button>`:""}</div>`).join("")}</section>
+  <section class="card"><h3>${L`Your account`}</h3><p class="hint" style="margin:0 0 10px">${L`Signed in as ${esc(S.user.email)}`}</p>${PRIV()}<div class="row"><button class="btn" data-a="out">${L`Sign out`}</button>${isOwner()?"":`<button class="btn" data-a="leave"${dis()}>${two("leave",L`Leave group`,L`Tap again: deletes your posts too`)}</button><button class="btn danger" data-a="delacc"${dis()}>${two("delacc",L`Delete my account`,L`Tap again: deletes your posts too`)}</button>`}</div></section>`};
+const words=e=>String(e.text||"").slice(0,1500),verse=t=>t?`<p class="vtext">${esc(String(t).slice(0,1500))}</p>`:"";
 function composer(did){
   const e=S.pick||entries[key(new Date().getFullYear(),curWeek())];
   if(did.has(S.user.uid)&&!S.compose)return "";
-  if(!e||!e.book)return `<section class="card"><h3>Share your verse</h3><p>${e?"The app couldn't recognise the reference of this week's verse, so it can't be shared yet.":`You haven't saved a verse for week ${curWeek()} yet.`}</p><button class="btn gold" data-a="add">${e?"Open my verse":"Add this week's verse"}</button></section>`;
-  return `<section class="card post"><h3>Share your verse</h3><p class="pr">${esc(refTxt(e))}</p><label for="gT">Your thoughts (optional)</label><textarea id="gT" maxlength="500" placeholder="What did you enjoy in this verse?">${esc(val("gT"))}</textarea><p class="hint">The group sees the reference and your thoughts, not the verse text.${did.has(S.user.uid)?" This replaces the verse you shared this week, with its Amens and comments.":""}</p><div class="row"><button class="btn gold" data-a="share"${dis()}>Share with group</button>${S.compose?`<button class="btn" data-a="cancel">Cancel</button>`:""}</div></section>`}
+  if(!e||!e.book)return `<section class="card"><h3>${L`Share your verse`}</h3><p>${e?L`The app couldn't recognise the reference of this week's verse, so it can't be shared yet.`:L`You haven't saved a verse for week ${curWeek()} yet.`}</p><button class="btn gold" data-a="add">${e?L`Open my verse`:L`Add this week's verse`}</button></section>`;
+  return `<section class="card post"><h3>${L`Share your verse`}</h3><p class="pr">${esc(refTxt(e))}</p>${verse(e.text)}<label for="gT">${L`Your thoughts (optional)`}</label><textarea id="gT" maxlength="500" placeholder="${L`What did you enjoy in this verse?`}">${esc(val("gT"))}</textarea><p class="hint">${L`The group sees the verse and your thoughts.`}${did.has(S.user.uid)?" "+L`This replaces the verse you shared this week, with its Amens and comments.`:""}</p><div class="row"><button class="btn gold" data-a="share"${dis()}>${L`Share with group`}</button>${S.compose?`<button class="btn" data-a="cancel">${L`Cancel`}</button>`:""}</div></section>`}
 function post(p){
   if(!BOOKS[p.bi])return "";
   const me=S.user.uid,r={...p,book:BOOKS[p.bi][0]},am=S.amens.filter(a=>a.pid===p.id),mineA=am.some(a=>a.uid===me),cs=S.cms.filter(c=>c.pid===p.id),id=esc(p.id),can=p.uid===me||isOwner(),rep=S.reports.some(x=>x.pid===p.id);
-  return `<section class="card post"><div class="who">${av(nameOf(p.uid),true)}<div><b>${esc(nameOf(p.uid))}</b><small>${esc(when(p.at))}</small></div></div><p class="pr">${esc(refTxt(r))}</p>${p.th?`<p class="th">${esc(p.th)}</p>`:""}<p>${rvLink(r)}</p>
-  <div class="row"><button class="btn${mineA?" on":""}" data-a="amen" data-i="${id}" aria-pressed="${mineA}">Amen${am.length?" "+am.length:""}</button><button class="btn" data-a="cm" data-i="${id}" aria-expanded="${!!S.open[p.id]}">Comments${cs.length?" "+cs.length:""}</button>
-  ${can?`<button class="lk" data-a="delpost" data-i="${id}">${two("p"+p.id,"Delete","Tap again to delete")}</button>`:S.f["rep"+p.id]?`<span class="hint" style="margin:0">Reported</span>`:`<button class="lk" data-a="report" data-i="${id}">Report</button>`}</div>
-  ${am.length?`<p class="hint" style="margin:10px 0 0">Amen from ${esc(am.map(a=>a.uid===me?"you":nameOf(a.uid)).join(", "))}</p>`:""}${rep?`<div class="flag">This post was reported. Delete it above, or choose “Keep it” under Members.</div>`:""}
-  ${S.open[p.id]?`<div class="cm">${cs.map(c=>`<div><span><b>${esc(nameOf(c.uid))}</b> ${esc(c.t)}</span>${c.uid===me||can?`<button class="lk" data-a="delcm" data-i="${esc(c.id)}">Delete</button>`:""}</div>`).join("")}<form data-f="cm" data-i="${id}"><input aria-label="Write a comment" id="c_${id}" maxlength="300" placeholder="Write a comment" value="${esc(val("c_"+p.id))}"><button class="btn">Send</button></form></div>`:""}</section>`}
+  return `<section class="card post"><div class="who">${av(nameOf(p.uid),true)}<div><b>${esc(nameOf(p.uid))}</b><small>${esc(when(p.at))}</small></div></div><p class="pr">${esc(refTxt(r))}</p>${verse(p.tx)}${p.th?`<p class="th">${esc(p.th)}</p>`:""}<p>${rvLink(r)}</p>
+  <div class="row"><button class="btn${mineA?" on":""}" data-a="amen" data-i="${id}" aria-pressed="${mineA}">${L`Amen`}${am.length?" "+am.length:""}</button><button class="btn" data-a="cm" data-i="${id}" aria-expanded="${!!S.open[p.id]}">${L`Comments`}${cs.length?" "+cs.length:""}</button>
+  ${can?`<button class="lk" data-a="delpost" data-i="${id}">${two("p"+p.id,L`Delete`,L`Tap again to delete`)}</button>`:S.f["rep"+p.id]?`<span class="hint" style="margin:0">${L`Reported`}</span>`:`<button class="lk" data-a="report" data-i="${id}">${L`Report`}</button>`}</div>
+  ${am.length?`<p class="hint" style="margin:10px 0 0">${L`Amen from ${esc(am.map(a=>a.uid===me?L`you`:nameOf(a.uid)).join(zh?"、":", "))}`}</p>`:""}${rep?`<div class="flag">${L`This post was reported. Delete it above, or choose “Keep it” under Members.`}</div>`:""}
+  ${S.open[p.id]?`<div class="cm">${cs.map(c=>`<div><span><b>${esc(nameOf(c.uid))}</b> ${esc(c.t)}</span>${c.uid===me||can?`<button class="lk" data-a="delcm" data-i="${esc(c.id)}">${L`Delete`}</button>`:""}</div>`).join("")}<form data-f="cm" data-i="${id}"><input aria-label="${L`Write a comment`}" id="c_${id}" maxlength="300" placeholder="${L`Write a comment`}" value="${esc(val("c_"+p.id))}"><button class="btn">${L`Send`}</button></form></div>`:""}</section>`}
 /* redraws keep what someone is typing, and where */
 function draw(){
   if(box.hidden)return;
@@ -529,7 +557,7 @@ function draw(){
   const n=keep&&$(keep.id);if(n){n.focus({preventScroll:true});try{if(keep.s!=null)n.setSelectionRange(keep.s,keep.e)}catch(x){}}
 }
 function tab(t){const g=t==="group";box.hidden=!g;mine.hidden=g;$("tMine").setAttribute("aria-selected",String(!g));$("tGroup").setAttribute("aria-selected",String(g));scrollTo(0,0);
-  if(g){if(S.wk!==thisWk()&&S.view!=="feed")S.wk=thisWk();draw();connect().catch(()=>{F=null;S.view="load";S.err="The group needs an internet connection.";draw()})}}
+  if(g){if(S.wk!==thisWk()&&S.view!=="feed")S.wk=thisWk();draw();connect().catch(()=>{F=null;S.view="load";S.err=L`The group needs an internet connection.`;draw()})}}
 
 /* ---- actions ---- */
 const armed=id=>{if(S.arm===id){S.arm="";return true}S.arm=id;draw();return false};
@@ -539,7 +567,7 @@ const A={
  retry:()=>{S.err="";tab("group")},
  mk:()=>{S.mk=!S.mk;S.err=S.msg="";draw()},
  google:()=>run(async()=>{await F.u.signInWithPopup(F.auth,new F.u.GoogleAuthProvider())}),
- forgot:()=>{const e=val("gE").trim();if(!e){S.err="Type your email first, then tap Forgot password.";draw();return}run(async()=>{await F.u.sendPasswordResetEmail(F.auth,e);S.msg="If that email has an account, a reset link is on its way. Check spam too."})},
+ forgot:()=>{const e=val("gE").trim();if(!e){S.err=L`Type your email first, then tap Forgot password.`;draw();return}run(async()=>{await F.u.sendPasswordResetEmail(F.auth,e);S.msg=L`If that email has an account, a reset link is on its way. Check spam too.`})},
  out:()=>run(async()=>{S.f={};S.open={};await F.u.signOut(F.auth)}),
  unask:()=>run(()=>F.d.deleteDoc(F.at("requests",S.user.uid))),
  wk:d=>{let [y,w]=S.wk.split("-").map(Number);w+=+d.d;if(w<1){y--;w=52}if(w>52){y++;w=1}if(wkOf(y,w)>thisWk())return;S.wk=wkOf(y,w);listenWeek();draw()},
@@ -547,30 +575,30 @@ const A={
  amen:d=>run(async()=>{const r=F.at("amens",d.i+"_"+S.user.uid);S.amens.some(a=>a.pid===d.i&&a.uid===S.user.uid)?await F.d.deleteDoc(r):await F.d.setDoc(r,{pid:d.i,uid:S.user.uid,wk:S.wk})}),
  cm:d=>{S.open[d.i]=!S.open[d.i];draw()},
  delcm:d=>run(()=>F.d.deleteDoc(F.at("comments",d.i))),
- delpost:d=>{if(armed("p"+d.i))run(async()=>{await wipe([...await postParts(d.i),...await reportsOn([d.i])]);await F.d.deleteDoc(F.at("posts",d.i));S.msg="Post deleted."})},
- report:d=>run(async()=>{await F.d.setDoc(F.at("reports",d.i+"_"+S.user.uid),{pid:d.i,uid:S.user.uid,at:F.d.serverTimestamp()});S.f["rep"+d.i]=1;S.msg="Thanks. The group owner will look at that post."}),
+ delpost:d=>{if(armed("p"+d.i))run(async()=>{await wipe([...await postParts(d.i),...await reportsOn([d.i])]);await F.d.deleteDoc(F.at("posts",d.i));S.msg=L`Post deleted.`})},
+ report:d=>run(async()=>{await F.d.setDoc(F.at("reports",d.i+"_"+S.user.uid),{pid:d.i,uid:S.user.uid,at:F.d.serverTimestamp()});S.f["rep"+d.i]=1;S.msg=L`Thanks. The group owner will look at that post.`}),
  keep:d=>run(()=>F.d.deleteDoc(F.at("reports",d.i))),
  share:()=>run(async()=>{const e=S.pick||entries[key(new Date().getFullYear(),curWeek())],wk=thisWk(),pid=S.user.uid+"_"+wk;
    await wipe(await postParts(pid)); /* always ask the server: the list on screen may still be loading */
-   await F.d.setDoc(F.at("posts",pid),{uid:S.user.uid,wk,bi:e.bi,ch:e.ch,v1:e.v1,v2:e.v2||0,th:val("gT").trim(),at:F.d.serverTimestamp()});
-   S.f.gT="";S.pick=null;S.compose=false;S.msg="Shared with your group.";scrollTo(0,0)}),
+   await F.d.setDoc(F.at("posts",pid),{uid:S.user.uid,wk,bi:e.bi,ch:e.ch,v1:e.v1,v2:e.v2||0,tx:words(e),th:val("gT").trim(),at:F.d.serverTimestamp()});
+   S.f.gT="";S.pick=null;S.compose=false;S.msg=L`Shared with your group.`;scrollTo(0,0)}),
  cancel:()=>{S.compose=false;S.pick=null;S.f.gT="";draw()},
  add:()=>{year=new Date().getFullYear();week=curWeek();editing=false;render();tab("mine")},
  ok:d=>run(async()=>{const r=S.reqs.find(x=>x.id===d.i),b=F.d.writeBatch(F.db);b.set(F.at("members",d.i),{name:r.name,at:F.d.serverTimestamp()});b.delete(F.at("requests",d.i));await b.commit()}),
  no:d=>run(()=>F.d.deleteDoc(F.at("requests",d.i))),
  newcode:()=>run(()=>F.d.setDoc(F.at("private","invite"),{code:newCode()})),
- kick:d=>{if(armed("kick"+d.i))run(async()=>{await F.d.deleteDoc(F.at("members",d.i));await wipePerson(d.i);S.msg="Removed. Make a new invite code if you don't want them to ask again."})},
+ kick:d=>{if(armed("kick"+d.i))run(async()=>{await F.d.deleteDoc(F.at("members",d.i));await wipePerson(d.i);S.msg=L`Removed. Make a new invite code if you don't want them to ask again.`})},
  leave:()=>{if(armed("leave"))run(async()=>{const u=S.user.uid;await wipePerson(u);await F.d.deleteDoc(F.at("members",u))})},
  delacc:()=>{if(!armed("delacc"))return;run(async()=>{const u=S.user;
-   if(Date.now()-new Date(u.metadata.lastSignInTime)>4*6e4){S.err="For safety, sign out, sign in again, then delete your account within a few minutes.";const m=S.err;setTimeout(()=>{S.err=m;draw()});return}
+   if(Date.now()-new Date(u.metadata.lastSignInTime)>4*6e4){S.err=L`For safety, sign out, sign in again, then delete your account within a few minutes.`;const m=S.err;setTimeout(()=>{S.err=m;draw()});return}
    if(S.isMember){await wipePerson(u.uid);await F.d.deleteDoc(F.at("members",u.uid))}
    await F.d.deleteDoc(F.at("requests",u.uid));await F.u.deleteUser(u);S.f={}})}};
 const FORMS={
  mail:()=>{const p=$("gP").value,e=val("gE").trim();run(async()=>{if(S.mk){const c=await F.u.createUserWithEmailAndPassword(F.auth,e,p);F.u.sendEmailVerification(c.user).catch(()=>{})}else await F.u.signInWithEmailAndPassword(F.auth,e,p)})},
  start:()=>{const n=val("gN").trim();if(!n)return;run(async()=>{const {d}=F,u=S.user.uid;
-   if(!isOwner())await d.setDoc(F.root,{owner:u,at:d.serverTimestamp()}).catch(e=>{if(e.code==="permission-denied"){S.err="Only the owner's Google account can start the group.";throw {code:"x-owner"}}throw e});
+   if(!isOwner())await d.setDoc(F.root,{owner:u,at:d.serverTimestamp()}).catch(e=>{if(e.code==="permission-denied"){S.err=L`Only the owner's Google account can start the group.`;throw {code:"x-owner"}}throw e});
    await d.setDoc(F.at("private","invite"),{code:newCode()});await d.setDoc(F.at("members",u),{name:n,at:d.serverTimestamp()})})},
- join:()=>{const n=val("gN").trim();S.err=!n?"Please enter the name to show.":!S.f.gA?"Please tick the box to continue.":"";if(S.err){draw();return}
+ join:()=>{const n=val("gN").trim();S.err=!n?L`Please enter the name to show.`:!S.f.gA?L`Please tick the box to continue.`:"";if(S.err){draw();return}
    run(async()=>{try{await F.d.setDoc(F.at("requests",S.user.uid),{name:n,email:S.user.email,verified:(await S.user.getIdTokenResult(true)).claims.email_verified===true,code:val("gC").trim().toUpperCase(),adult:true,at:F.d.serverTimestamp()})}catch(e){throw e.code==="permission-denied"?{code:"x-code"}:e}})},
  cm:f=>{const i=f.dataset.i,k="c_"+i,t=val(k).trim();if(!t)return;run(async()=>{await F.d.addDoc(F.col("comments"),{pid:i,uid:S.user.uid,wk:S.wk,t,at:F.d.serverTimestamp()});S.f[k]=""})}};
 MSG["x-owner"]="Only the owner's Google account can start the group.";MSG["x-code"]="That invite code isn't right. Check it with the group owner.";
@@ -588,29 +616,30 @@ const MARK="--- For Restore. Please don't change the line below. ---",tell=t=>{$
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 $("bkSave").onclick=async()=>{
   const list=Object.values(entries).sort((a,b)=>a.year-b.year||a.week-b.week);
-  if(!list.length){tell("No verses to back up yet.");return}
+  if(!list.length){tell(L`No verses to back up yet.`);return}
   const name="good-land-backup-"+day()+".txt";
   // the first characters mark it as UTF-8, so Chinese shows correctly in every text app
-  const text="\ufeffThe Good Land backup, "+day()+"\n\n"+list.map(e=>e.year+", week "+e.week+": "+refTxt(e)+"\n"+(e.raw||e.text||"")).join("\n\n")+"\n\n"+MARK+"\n"+JSON.stringify(list)+"\n";
+  const text="\ufeff"+L`The Good Land backup, ${day()}`+"\n\n"+list.map(e=>L`${e.year}, week ${e.week}: ${refTxt(e)}`+"\n"+(e.raw||e.text||"")).join("\n\n")+"\n\n"+MARK+"\n"+JSON.stringify(list)+"\n";
   const file=new File([text],name,{type:"text/plain"});
   // iPhone home screen apps save files through the share sheet
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  if(ios&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});tell("Backup ready. Keep "+name+" somewhere safe.");return}catch(e){if(e.name==="AbortError"){tell("Backup not saved.");return}}
+  if(ios&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});tell(L`Backup ready. Keep ${name} somewhere safe.`);return}catch(e){if(e.name==="AbortError"){tell(L`Backup not saved.`);return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  tell("Look for "+name+" in your Downloads. Keep a copy somewhere other than this phone.");
+  tell(L`Look for ${name} in your Downloads. Keep a copy somewhere other than this phone.`);
 };
 const paste=$("bkRestore").onclick,data=t=>{t=t.replace(/^\ufeff/,"");const i=t.lastIndexOf(MARK);return (i<0?t:t.slice(i+MARK.length)).trim()};
 $("bkRestore").onclick=()=>{$("bkText").value=data($("bkText").value);return paste()};
+onLang.push(()=>tell(""));
 $("bkOpen").onclick=()=>$("bkFile").click();
 $("bkFile").onchange=async()=>{
   const f=$("bkFile").files[0];if(!f)return;
-  try{$("bkText").value=data(await f.text());await paste()}catch(e){tell("Couldn't open that file.")}
+  try{$("bkText").value=data(await f.text());await paste()}catch(e){tell(L`Couldn't open that file.`)}
   $("bkText").value="";$("bkFile").value="";
 };
 }
 /* ---- updates: look for a newer version, then ask. Nothing changes until Update is tapped ---- */
 {
-const BUILD="3055e59abf",say=t=>{$("upMsg").textContent=t},bar=$("upBar"),ask=t=>{$("upTxt").textContent=t;bar.hidden=false};
+const BUILD="7a15894216",say=t=>{$("upMsg").textContent=t},bar=$("upBar"),ask=t=>{$("upTxt").textContent=t;bar.hidden=false};
 let last=0,going=false,sure=false,later="",laterAt=0;
 const newest=async()=>{const r=await fetch("sw.js?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("offline");return (/verse-memory-([0-9a-f]{10})/.exec(await r.text())||[])[1]||BUILD};
 const typing=()=>[...document.querySelectorAll("textarea,input")].some(e=>e.type!=="search"&&e.id!=="bkText"&&(e.value!==e.defaultValue||(e.closest("#group")&&e.value)));
@@ -623,26 +652,27 @@ async function update(v){
 }
 async function check(asked){
   if(!asked&&Date.now()-last<30000)return;last=Date.now();
-  if(asked)say("Checking…");
+  if(asked)say(L`Checking…`);
   try{
     const v=await newest();
-    if(v===BUILD){bar.hidden=true;if(asked)say("You have the newest version ("+BUILD+").");return}
-    if(asked)say("A new version is ready. Tap Update to get it.");
+    if(v===BUILD){bar.hidden=true;if(asked)say(L`You have the newest version (${BUILD}).`);return}
+    if(asked)say(L`A new version is ready. Tap Update to get it.`);
     // after Later, stay quiet for half a day
-    if(asked||v!==later||Date.now()-laterAt>432e5){if(bar.hidden){sure=false;ask("A new version is ready.")}}
-  }catch(e){if(asked)say("Couldn't check. Please try again with internet.")}
+    if(asked||v!==later||Date.now()-laterAt>432e5){if(bar.hidden){sure=false;ask(L`A new version is ready.`)}}
+  }catch(e){if(asked)say(L`Couldn't check. Please try again with internet.`)}
 }
 $("upCheck").onclick=()=>check(true);
 $("upLater").onclick=async()=>{bar.hidden=true;laterAt=Date.now();try{later=await newest()}catch(e){}};
 $("upNow").onclick=async()=>{
   if(going)return;
-  if(typing()&&!sure){sure=true;ask("Save what you're typing first, or tap Update again.");return}
-  going=true;ask("Updating…");
-  try{await update(await newest())}catch(e){ask("Couldn't update. Please try again with internet.")}finally{going=false}
+  if(typing()&&!sure){sure=true;ask(L`Save what you're typing first, or tap Update again.`);return}
+  going=true;ask(L`Updating…`);
+  try{await update(await newest())}catch(e){ask(L`Couldn't update. Please try again with internet.`)}finally{going=false}
 };
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 addEventListener("pageshow",e=>{if(e.persisted)check()});
 setInterval(()=>{if(!document.hidden)check()},900000);
+const fresh=()=>{say(L`Version ${BUILD}`);if(!bar.hidden){sure=false;ask(L`A new version is ready.`)}};onLang.push(fresh);fresh();
 check();
 }
 
