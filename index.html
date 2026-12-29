@@ -175,6 +175,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
       <input id="search" type="search" placeholder="Search, e.g. John 3" aria-label="Search verses">
       <ul class="hist" id="hist"></ul>
     </section>
+  <section class="card" id="own" style="margin-top:18px"></section>
   <details class="card" id="bk" style="margin-top:18px">
     <summary style="cursor:pointer;font-family:Marcellus,'Noto Serif TC',serif;font-size:20px;min-height:32px">Backup and restore</summary>
     <p class="hint">Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.</p>
@@ -192,7 +193,7 @@ textarea{min-height:130px;font-family:"Noto Serif TC","Source Sans 3",serif;resi
     <summary style="cursor:pointer;font-family:Marcellus,'Noto Serif TC',serif;font-size:20px;min-height:32px">Help and updates</summary>
     <p class="hint"><b>Save a verse:</b> choose a week, paste the verse with its reference first, then tap Save.</p>
     <p class="hint"><b>2x:</b> you saved the same verse in another week too.</p>
-    <p class="hint"><b>Changing phones:</b> your verses stay on this phone, so save a backup file above and open it on the new one.</p>
+    <p class="hint"><b>Changing phones:</b> turn on “Save my verses online”, then sign in on the new phone. Or save a backup file above and open it there.</p>
     <p class="hint"><b>Updates:</b> when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.</p>
     <div class="acts"><button class="btn" id="upCheck">Check for updates</button><button class="btn" id="newsBtn">What's new</button></div>
     <p class="hint" id="upMsg" aria-live="polite"></p>
@@ -381,7 +382,7 @@ $("bkRestore").onclick=async()=>{
 };
 
 /* ---- language: English or Traditional Chinese. Fixed text is swapped here; the rest goes through L`…` ---- */
-TW={"Weekly verse memory":"每週背經","Choose a week":"選擇週次","Year":"年份","Previous year":"上一年","Next year":"下一年","Weeks of the year":"全年週次","Verse saved":"已存經節","This week":"本週","2x = memorized again":"2x＝再次背誦","All memorized verses":"所有背過的經節","Search, e.g. John 3":"搜尋，例如：John 3","Search verses":"搜尋經節","Backup and restore":"備份與還原","Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.":"把所有經節存成一個文字檔。換新手機時，在這裡開啟該檔案就能還原。還原會加到現有內容中；若某週已有經節，會被檔案中的取代。","Save backup file":"儲存備份檔","Restore from file":"從檔案還原","Backup file":"備份檔","Copy and paste instead":"改用複製貼上","Show backup":"顯示備份","Copy backup":"複製備份","Backup or restore text":"備份或還原文字","Backup text appears here, or paste backup text to restore":"備份文字會顯示在這裡，也可以貼上備份文字來還原","Restore from pasted text":"用貼上的文字還原","Help and updates":"說明與更新","Save a verse:":"儲存經節：","choose a week, paste the verse with its reference first, then tap Save.":"選擇週次，貼上經節（開頭要有出處），再點「儲存」。","2x:":"2x：","you saved the same verse in another week too.":"表示你在別週也存過同一節。","Changing phones:":"換手機：","your verses stay on this phone, so save a backup file above and open it on the new one.":"經節只存在這支手機裡，請先在上方儲存備份檔，再到新手機上開啟。","Updates:":"更新：","when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.":"有新版本時，App 會先詢問你。點「更新」即可取得，或點「稍後」暫時保留目前版本。你的經節都會保留。","What's new":"新功能","OK":"知道了","Check for updates":"檢查更新","Later":"稍後","Update":"更新","My verses":"我的經節","Group":"小組","Main":"主選單","Verse":"經節","Could not save to your account: {}":"無法存到你的帳號：{}","Could not remove: {}":"無法移除：{}","{} of 52 weeks filled in {}":"{1} 年已存 {0}／52 週","{} repeated this year":"今年重複 {} 節","{} different verses in total":"共 {} 節不同經節","Week {}":"第 {} 週","Week {}, {}":"{1} 年第 {0} 週","week {}, {}":"{1} 年第 {0} 週","{} – {}, {}":"{2}年{0} – {1}","Times memorized":"背誦次數","Saved {}":"{} 儲存","Date not noted":"未記錄日期","Memorized {} times.":"已背過 {} 次。","Chosen again later.":"之後又選過。","Also in: {}":"也在：{}","Add verse for week {}":"新增第 {} 週經節","Change verse":"更改經節","Tap again to remove":"再點一次以移除","Remove":"移除","Paste the verse":"貼上經節","paste the verse text here":"在這裡貼上經文","Save to week {}":"儲存到第 {} 週","Cancel":"取消","Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.":"開頭請寫書卷、章、節，例如：羅八 28 或 詩一一九 105。App 會自動辨認出處，並記錄儲存日期。","Read {} {} in English":"閱讀英文 {0} 第 {1} 章","Couldn't find a book, chapter and verse at the start. You can still save it.":"開頭找不到書卷、章、節，但仍可儲存。","Chosen before.":"以前選過。","{} is already in {}. Saving it here makes it {}.":"{0} 已在{1}。存在這裡就是 {2}。","{} (saved {})":"{0}（{1} 儲存）","No verse matches that search.":"找不到符合的經節。","No verses yet. Pick a week, paste a verse and save it.":"還沒有經節。請選擇週次，貼上經節並儲存。","{} verses in this backup.":"這份備份有 {} 節經節。","Backup copied. Paste it somewhere safe or into Restore on your other device.":"已複製備份。請貼到安全的地方，或貼到另一台裝置上還原。","Couldn't copy automatically: the text is selected, copy it by hand.":"無法自動複製。文字已選取，請手動複製。","That doesn't look like backup text from this app.":"這不像是本 App 的備份內容。","{} verses restored.":"已還原 {} 節經節。","No verses found in that text.":"內容中找不到經節。","Saved on this device only.":"只儲存在這台裝置上。","Your account is slow to answer; showing verses saved on this device.":"帳號回應較慢，先顯示這台裝置上的經節。","Saved to your Claude account, so it is the same on your phone and computer.":"已存到你的 Claude 帳號，手機和電腦會同步。","Could not reach your account ({}); saving on this device.":"無法連到你的帳號（{}），先存在這台裝置上。","Saving on this device only.":"只儲存在這台裝置上。","No verses to back up yet.":"還沒有經節可以備份。","The Good Land backup, {}":"The Good Land 備份，{}","{}, week {}: {}":"{0} 年第 {1} 週：{2}","Backup ready. Keep {} somewhere safe.":"備份完成。請把 {} 存放在安全的地方。","Backup not saved.":"備份未儲存。","Look for {} in your Downloads. Keep a copy somewhere other than this phone.":"請到「下載」資料夾找 {}，並在手機以外的地方也留一份。","Couldn't open that file.":"無法開啟該檔案。","Version {}":"版本 {}","Checking…":"檢查中…","You have the newest version ({}).":"已是最新版本（{}）。","A new version is ready. Tap Update to get it.":"有新版本了，點「更新」即可取得。","A new version is ready.":"有新版本了。","Couldn't check. Please try again with internet.":"無法檢查。請連上網路後再試。","Save what you're typing first, or tap Update again.":"請先儲存正在輸入的內容，或再點一次「更新」。","Updating…":"更新中…","Couldn't update. Please try again with internet.":"無法更新。請連上網路後再試。","Former member":"前成員","That email or password isn't right.":"電子郵件或密碼不正確。","That email address doesn't look right.":"電子郵件地址格式不正確。","That email already has an account. Choose “I have an account”.":"這個電子郵件已有帳號，請選「我已有帳號」。","Please use a longer password, at least 8 characters.":"密碼太短，請至少使用 8 個字元。","Please use a stronger password, with at least 8 characters.":"請使用更安全的密碼，至少 8 個字元。","Too many tries. Please wait a few minutes.":"嘗試次數太多，請稍等幾分鐘。","Your phone blocked the Google window. Allow pop-ups, or use your email instead.":"手機擋住了 Google 視窗。請允許彈出視窗，或改用電子郵件。","The Google window was closed before finishing.":"Google 視窗在完成前就關閉了。","Google sign-in doesn't work here. Please use your email instead.":"這裡無法使用 Google 登入，請改用電子郵件。","No internet connection. Please try again.":"沒有網路連線，請再試一次。","This web address isn't allowed to sign in yet. Tell the group owner.":"這個網址還不能登入，請告訴小組管理者。","This way of signing in isn't switched on yet. Tell the group owner.":"這種登入方式還沒開啟，請告訴小組管理者。","That isn't allowed. If you just joined or left, reopen the app and try again.":"無法執行這個動作。如果你剛加入或離開小組，請重新開啟 App 再試。","Only the owner's Google account can start the group.":"只有管理者的 Google 帳號可以建立小組。","That invite code isn't right. Check it with the group owner.":"邀請碼不正確，請向小組管理者確認。","Something went wrong. Please try again.":"出了點問題，請再試一次。","Just now":"剛剛","Today":"今天","Yesterday":"昨天","{}, {}":"{0} {1}","Members see your name, shared verses, comments and Amens.":"成員會看到你的名字、分享的經節、留言和阿們。","The group owner can also see your email, and could read anything stored in the group.":"小組管理者也會看到你的電子郵件，並能讀取小組中儲存的任何內容。","Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.":"小組資料存放在 Google Firebase。你個人的每週經節只留在手機裡，除非你分享出去。","You can delete your posts or your whole account at any time.":"你隨時可以刪除自己的分享或整個帳號。","Sign out":"登出","Opening the group…":"正在開啟小組…","Try again":"再試一次","Memorize together":"一起背經","Join your group to see each other's verse for the week, say Amen and leave a comment.":"加入小組，看彼此本週的經節，說阿們，也可以留言。","Your own weekly verses work without an account.":"不用帳號也能使用自己的每週經節。","Join or open group":"加入或開啟小組","Make an account":"建立帳號","Sign in":"登入","Continue with Google":"使用 Google 繼續","or use your email":"或使用電子郵件","Email":"電子郵件","Password":"密碼","Make account":"建立帳號","Sign in with email":"用電子郵件登入","I have an account":"我已有帳號","I'm new, make an account":"我是新朋友，建立帳號","Forgot password":"忘記密碼","Back":"返回","Not open yet":"尚未開放","The group hasn't been started.":"小組還沒有建立。","If you're the owner: your name to show":"如果你是管理者：要顯示的名字","Start the group":"建立小組","Join your group":"加入你的小組","Signed in as {}":"登入帳號：{}","Invite code":"邀請碼","Name to show":"要顯示的名字","e.g. Anna":"例如：小安","Who sees what":"誰會看到什麼","I'm 22 or older, and I've read who sees what.":"我已滿 22 歲，並已閱讀「誰會看到什麼」。","Ask to join":"申請加入","Delete my account":"刪除我的帳號","Tap again to delete":"再點一次以刪除","Waiting for approval":"等候核准","Thanks, {}. The group owner will check your request. The group opens here by itself once you're approved.":"謝謝你，{}。小組管理者會確認你的申請。核准後，小組會自動在這裡開啟。","Cancel my request":"取消申請","Our group":"我們的小組","{} of {} shared a verse":"{1} 人中有 {0} 人已分享經節","Members":"成員","({} new)":"（{} 則新通知）","Earlier week":"前一週","Later week":"後一週","A gold ring means they've shared.":"金色圓圈表示已經分享。","No verses shared yet this week.":"本週還沒有人分享經節。","No verses shared that week.":"那一週沒有人分享經節。","{} person":"{} 人","{} people":"{} 人","Back to group":"回到小組","Reported posts":"被檢舉的分享","{}, week {}":"{0}，第 {1} 週","Reported by {}":"檢舉人：{}","See post":"查看","Keep it":"保留","Waiting for you":"等你核准","(email not confirmed: check it's really them)":"（電子郵件未驗證：請確認是本人）","Approve":"核准","Decline":"拒絕","No new requests.":"沒有新的申請。","People also need your approval. Make a new code if this one gets out.":"有邀請碼的人仍需要你核准。如果邀請碼外流，請產生新的。","Make a new code":"產生新的邀請碼","In the group":"小組成員","You":"你","Group owner":"小組管理者","Tap again: removes them and their posts":"再點一次：移除此人和他的分享","Your account":"你的帳號","Leave group":"離開小組","Tap again: deletes your posts too":"再點一次：你的分享也會刪除","Share your verse":"分享你的經節","The app couldn't recognise the reference of this week's verse, so it can't be shared yet.":"App 無法辨認本週經節的出處，所以還不能分享。","You haven't saved a verse for week {} yet.":"你還沒有儲存第 {} 週的經節。","Open my verse":"開啟我的經節","Add this week's verse":"新增本週經節","Your thoughts (optional)":"你的享受（可不填）","What did you enjoy in this verse?":"你在這節經文裡享受到什麼？","The group sees the verse and your thoughts.":"小組會看到這節經文和你的享受。","This replaces the verse you shared this week, with its Amens and comments.":"這會取代你本週已分享的經節，連同其中的阿們和留言。","Share with group":"分享到小組","Amen":"阿們","Comments":"留言","Delete":"刪除","Reported":"已檢舉","Report":"檢舉","Amen from {}":"說阿們的人：{}","you":"你","This post was reported. Delete it above, or choose “Keep it” under Members.":"這則分享被檢舉了。你可以在上方刪除，或在「成員」中選「保留」。","Write a comment":"寫留言","Send":"送出","The group needs an internet connection.":"小組需要網路連線。","Type your email first, then tap Forgot password.":"請先輸入電子郵件，再點「忘記密碼」。","If that email has an account, a reset link is on its way. Check spam too.":"如果這個電子郵件有帳號，重設連結很快就會寄到。也請查看垃圾郵件。","Post deleted.":"已刪除分享。","Thanks. The group owner will look at that post.":"謝謝，小組管理者會查看這則分享。","Shared with your group.":"已分享到小組。","Removed. Make a new invite code if you don't want them to ask again.":"已移除。如果不希望對方再次申請，請產生新的邀請碼。","For safety, sign out, sign in again, then delete your account within a few minutes.":"為了安全，請先登出再登入，並在幾分鐘內刪除帳號。","Please enter the name to show.":"請輸入要顯示的名字。","Please tick the box to continue.":"請先勾選方框再繼續。"};
+TW={"Weekly verse memory":"每週背經","Choose a week":"選擇週次","Year":"年份","Previous year":"上一年","Next year":"下一年","Weeks of the year":"全年週次","Verse saved":"已存經節","This week":"本週","2x = memorized again":"2x＝再次背誦","All memorized verses":"所有背過的經節","Search, e.g. John 3":"搜尋，例如：John 3","Search verses":"搜尋經節","Backup and restore":"備份與還原","Save all your verses as one text file, then open that file here on a new phone to bring them back. Restore adds to what is there; a week that already has a verse is replaced.":"把所有經節存成一個文字檔。換新手機時，在這裡開啟該檔案就能還原。還原會加到現有內容中；若某週已有經節，會被檔案中的取代。","Save backup file":"儲存備份檔","Restore from file":"從檔案還原","Backup file":"備份檔","Copy and paste instead":"改用複製貼上","Show backup":"顯示備份","Copy backup":"複製備份","Backup or restore text":"備份或還原文字","Backup text appears here, or paste backup text to restore":"備份文字會顯示在這裡，也可以貼上備份文字來還原","Restore from pasted text":"用貼上的文字還原","Help and updates":"說明與更新","Save a verse:":"儲存經節：","choose a week, paste the verse with its reference first, then tap Save.":"選擇週次，貼上經節（開頭要有出處），再點「儲存」。","2x:":"2x：","you saved the same verse in another week too.":"表示你在別週也存過同一節。","Changing phones:":"換手機：","turn on “Save my verses online”, then sign in on the new phone. Or save a backup file above and open it there.":"開啟「線上保存我的經節」，再到新手機上登入即可。也可以在上方儲存備份檔，到新手機上開啟。","Updates:":"更新：","when a new version is ready, the app asks you. Tap Update to get it, or Later to keep this one for now. Your verses stay.":"有新版本時，App 會先詢問你。點「更新」即可取得，或點「稍後」暫時保留目前版本。你的經節都會保留。","What's new":"新功能","OK":"知道了","Check for updates":"檢查更新","Later":"稍後","Update":"更新","My verses":"我的經節","Group":"小組","Main":"主選單","Verse":"經節","Could not save to your account: {}":"無法存到你的帳號：{}","Could not remove: {}":"無法移除：{}","{} of 52 weeks filled in {}":"{1} 年已存 {0}／52 週","{} repeated this year":"今年重複 {} 節","{} different verses in total":"共 {} 節不同經節","Week {}":"第 {} 週","Week {}, {}":"{1} 年第 {0} 週","week {}, {}":"{1} 年第 {0} 週","{} – {}, {}":"{2}年{0} – {1}","Times memorized":"背誦次數","Saved {}":"{} 儲存","Date not noted":"未記錄日期","Memorized {} times.":"已背過 {} 次。","Chosen again later.":"之後又選過。","Also in: {}":"也在：{}","Add verse for week {}":"新增第 {} 週經節","Change verse":"更改經節","Tap again to remove":"再點一次以移除","Remove":"移除","Paste the verse":"貼上經節","paste the verse text here":"在這裡貼上經文","Save to week {}":"儲存到第 {} 週","Cancel":"取消","Start with the book, chapter and verse, as in 羅八 28 or 詩一一九 105. The English reference is found for you, and the date you save is recorded.":"開頭請寫書卷、章、節，例如：羅八 28 或 詩一一九 105。App 會自動辨認出處，並記錄儲存日期。","Read {} {} in English":"閱讀英文 {0} 第 {1} 章","Couldn't find a book, chapter and verse at the start. You can still save it.":"開頭找不到書卷、章、節，但仍可儲存。","Chosen before.":"以前選過。","{} is already in {}. Saving it here makes it {}.":"{0} 已在{1}。存在這裡就是 {2}。","{} (saved {})":"{0}（{1} 儲存）","No verse matches that search.":"找不到符合的經節。","No verses yet. Pick a week, paste a verse and save it.":"還沒有經節。請選擇週次，貼上經節並儲存。","{} verses in this backup.":"這份備份有 {} 節經節。","Backup copied. Paste it somewhere safe or into Restore on your other device.":"已複製備份。請貼到安全的地方，或貼到另一台裝置上還原。","Couldn't copy automatically: the text is selected, copy it by hand.":"無法自動複製。文字已選取，請手動複製。","That doesn't look like backup text from this app.":"這不像是本 App 的備份內容。","{} verses restored.":"已還原 {} 節經節。","No verses found in that text.":"內容中找不到經節。","Saved on this device only.":"只儲存在這台裝置上。","Your account is slow to answer; showing verses saved on this device.":"帳號回應較慢，先顯示這台裝置上的經節。","Saved to your Claude account, so it is the same on your phone and computer.":"已存到你的 Claude 帳號，手機和電腦會同步。","Could not reach your account ({}); saving on this device.":"無法連到你的帳號（{}），先存在這台裝置上。","Saving on this device only.":"只儲存在這台裝置上。","No verses to back up yet.":"還沒有經節可以備份。","The Good Land backup, {}":"The Good Land 備份，{}","{}, week {}: {}":"{0} 年第 {1} 週：{2}","Backup ready. Keep {} somewhere safe.":"備份完成。請把 {} 存放在安全的地方。","Backup not saved.":"備份未儲存。","Look for {} in your Downloads. Keep a copy somewhere other than this phone.":"請到「下載」資料夾找 {}，並在手機以外的地方也留一份。","Couldn't open that file.":"無法開啟該檔案。","Version {}":"版本 {}","Checking…":"檢查中…","You have the newest version ({}).":"已是最新版本（{}）。","A new version is ready. Tap Update to get it.":"有新版本了，點「更新」即可取得。","A new version is ready.":"有新版本了。","Couldn't check. Please try again with internet.":"無法檢查。請連上網路後再試。","Save what you're typing first, or tap Update again.":"請先儲存正在輸入的內容，或再點一次「更新」。","Updating…":"更新中…","Couldn't update. Please try again with internet.":"無法更新。請連上網路後再試。","Former member":"前成員","That email or password isn't right.":"電子郵件或密碼不正確。","That email address doesn't look right.":"電子郵件地址格式不正確。","That email already has an account. Choose “I have an account”.":"這個電子郵件已有帳號，請選「我已有帳號」。","Please use a longer password, at least 8 characters.":"密碼太短，請至少使用 8 個字元。","Please use a stronger password, with at least 8 characters.":"請使用更安全的密碼，至少 8 個字元。","Too many tries. Please wait a few minutes.":"嘗試次數太多，請稍等幾分鐘。","Your phone blocked the Google window. Allow pop-ups, or use your email instead.":"手機擋住了 Google 視窗。請允許彈出視窗，或改用電子郵件。","The Google window was closed before finishing.":"Google 視窗在完成前就關閉了。","Google sign-in doesn't work here. Please use your email instead.":"這裡無法使用 Google 登入，請改用電子郵件。","No internet connection. Please try again.":"沒有網路連線，請再試一次。","This web address isn't allowed to sign in yet. Tell the group owner.":"這個網址還不能登入，請告訴小組管理者。","This way of signing in isn't switched on yet. Tell the group owner.":"這種登入方式還沒開啟，請告訴小組管理者。","That isn't allowed. If you just joined or left, reopen the app and try again.":"無法執行這個動作。如果你剛加入或離開小組，請重新開啟 App 再試。","Only the owner's Google account can start the group.":"只有管理者的 Google 帳號可以建立小組。","That invite code isn't right. Check it with the group owner.":"邀請碼不正確，請向小組管理者確認。","Something went wrong. Please try again.":"出了點問題，請再試一次。","Just now":"剛剛","Today":"今天","Yesterday":"昨天","{}, {}":"{0} {1}","Members see your name, shared verses, comments and Amens.":"成員會看到你的名字、分享的經節、留言和阿們。","The group owner can also see your email, and could read anything stored in the group.":"小組管理者也會看到你的電子郵件，並能讀取小組中儲存的任何內容。","Group data is stored with Google Firebase. Your own weekly verses aren't shown to the group unless you share one.":"小組資料存放在 Google Firebase。你個人的每週經節不會顯示給小組，除非你分享出去。","You can delete your posts or your whole account at any time.":"你隨時可以刪除自己的分享或整個帳號。","Sign out":"登出","Opening the group…":"正在開啟小組…","Try again":"再試一次","Memorize together":"一起背經","Join your group to see each other's verse for the week, say Amen and leave a comment.":"加入小組，看彼此本週的經節，說阿們，也可以留言。","Your own weekly verses work without an account.":"不用帳號也能使用自己的每週經節。","Join or open group":"加入或開啟小組","Make an account":"建立帳號","Sign in":"登入","Continue with Google":"使用 Google 繼續","or use your email":"或使用電子郵件","Email":"電子郵件","Password":"密碼","Make account":"建立帳號","Sign in with email":"用電子郵件登入","I have an account":"我已有帳號","I'm new, make an account":"我是新朋友，建立帳號","Forgot password":"忘記密碼","Back":"返回","Not open yet":"尚未開放","The group hasn't been started.":"小組還沒有建立。","If you're the owner: your name to show":"如果你是管理者：要顯示的名字","Start the group":"建立小組","Join your group":"加入你的小組","Signed in as {}":"登入帳號：{}","Invite code":"邀請碼","Name to show":"要顯示的名字","e.g. Anna":"例如：小安","Who sees what":"誰會看到什麼","I'm 22 or older, and I've read who sees what.":"我已滿 22 歲，並已閱讀「誰會看到什麼」。","Ask to join":"申請加入","Delete my account":"刪除我的帳號","Tap again to delete":"再點一次以刪除","Waiting for approval":"等候核准","Thanks, {}. The group owner will check your request. The group opens here by itself once you're approved.":"謝謝你，{}。小組管理者會確認你的申請。核准後，小組會自動在這裡開啟。","Cancel my request":"取消申請","Our group":"我們的小組","{} of {} shared a verse":"{1} 人中有 {0} 人已分享經節","Members":"成員","({} new)":"（{} 則新通知）","Earlier week":"前一週","Later week":"後一週","A gold ring means they've shared.":"金色圓圈表示已經分享。","No verses shared yet this week.":"本週還沒有人分享經節。","No verses shared that week.":"那一週沒有人分享經節。","{} person":"{} 人","{} people":"{} 人","Back to group":"回到小組","Reported posts":"被檢舉的分享","{}, week {}":"{0}，第 {1} 週","Reported by {}":"檢舉人：{}","See post":"查看","Keep it":"保留","Waiting for you":"等你核准","(email not confirmed: check it's really them)":"（電子郵件未驗證：請確認是本人）","Approve":"核准","Decline":"拒絕","No new requests.":"沒有新的申請。","People also need your approval. Make a new code if this one gets out.":"有邀請碼的人仍需要你核准。如果邀請碼外流，請產生新的。","Make a new code":"產生新的邀請碼","In the group":"小組成員","You":"你","Group owner":"小組管理者","Tap again: removes them and their posts":"再點一次：移除此人和他的分享","Your account":"你的帳號","Leave group":"離開小組","Tap again: deletes your posts too":"再點一次：你的分享也會刪除","Share your verse":"分享你的經節","The app couldn't recognise the reference of this week's verse, so it can't be shared yet.":"App 無法辨認本週經節的出處，所以還不能分享。","You haven't saved a verse for week {} yet.":"你還沒有儲存第 {} 週的經節。","Open my verse":"開啟我的經節","Add this week's verse":"新增本週經節","Your thoughts (optional)":"你的享受（可不填）","What did you enjoy in this verse?":"你在這節經文裡享受到什麼？","The group sees the verse and your thoughts.":"小組會看到這節經文和你的享受。","This replaces the verse you shared this week, with its Amens and comments.":"這會取代你本週已分享的經節，連同其中的阿們和留言。","Share with group":"分享到小組","Amen":"阿們","Comments":"留言","Delete":"刪除","Reported":"已檢舉","Report":"檢舉","Amen from {}":"說阿們的人：{}","you":"你","This post was reported. Delete it above, or choose “Keep it” under Members.":"這則分享被檢舉了。你可以在上方刪除，或在「成員」中選「保留」。","Write a comment":"寫留言","Send":"送出","The group needs an internet connection.":"小組需要網路連線。","Type your email first, then tap Forgot password.":"請先輸入電子郵件，再點「忘記密碼」。","If that email has an account, a reset link is on its way. Check spam too.":"如果這個電子郵件有帳號，重設連結很快就會寄到。也請查看垃圾郵件。","Post deleted.":"已刪除分享。","Thanks. The group owner will look at that post.":"謝謝，小組管理者會查看這則分享。","Shared with your group.":"已分享到小組。","Removed. Make a new invite code if you don't want them to ask again.":"已移除。如果不希望對方再次申請，請產生新的邀請碼。","For safety, sign out, sign in again, then delete your account within a few minutes.":"為了安全，請先登出再登入，並在幾分鐘內刪除帳號。","Please enter the name to show.":"請輸入要顯示的名字。","Please tick the box to continue.":"請先勾選方框再繼續。","Save my verses online":"線上保存我的經節","If you lose or change your phone, sign in and your verses come back.":"手機遺失或換新時，登入後經節就會回來。","Your group can't see them. They are kept with Google Firebase, where the person who runs this app could technically see them.":"小組成員看不到。資料存放在 Google Firebase，管理這個 App 的人在技術上能看到。","Turn on":"開啟","You're signed out, so new verses are saved on this phone only.":"你已登出，新的經節只會存在這支手機。","The verses on this phone were saved by another account. What should happen to them?":"這支手機上的經節屬於另一個帳號。要怎麼處理？","“Use only mine” takes them off this phone. Anything that account hasn't saved online yet is lost.":"「只用我的」會把它們從這支手機移除；那個帳號還沒存到線上的內容會遺失。","Use only mine":"只用我的","Add them to my account":"加到我的帳號","Connecting… Your verses are saved on this phone.":"連線中…經節已存在這支手機。","No internet. Your verses are saved on this phone and go online later.":"沒有網路。經節已存在這支手機，稍後會存到線上。","Couldn't reach your online verses. They are still saved on this phone.":"無法連上你的線上經節。經節仍存在這支手機。","Couldn't save online: {}. It is still saved on this phone.":"無法存到線上：{}。經節仍存在這支手機。","Saving online…":"正在存到線上…","All your verses are saved online ({}).":"你的經節都已存到線上（{} 節）。","Tap again: deletes the online copy, keeps this phone's":"再點一次：刪除線上副本，保留這支手機的經節","Stop and delete the online copy":"停止並刪除線上副本","The online copy is deleted. Your verses are still on this phone.":"線上副本已刪除。經節仍在這支手機上。","Saved on this phone and online.":"已存在這支手機和線上。","Your verses are saved online after you sign in.":"登入後，你的經節會存到線上。","Tap again: deletes your posts and online verses":"再點一次：會刪除你的分享和線上經節"};
 {
 const fixed=[],LK="verse-memory-lang";
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
@@ -439,8 +440,9 @@ const nameOf=u=>S.members.get(u)||L`Former member`;
 const val=id=>S.f[id]??"";
 
 /* ---- connection ---- */
-async function connect(){
-  if(F)return;
+let opening=null;
+const connect=()=>opening??=open().catch(e=>{opening=null;throw e});
+async function open(){
   const [a,u,d]=await Promise.all(["app","auth","firestore"].map(m=>import(SDK+`firebase-${m}.js`)));
   const app=a.initializeApp(CFG.firebase),auth=u.getAuth(app),db=d.getFirestore(app);
   if(CFG.emulator){u.connectAuthEmulator(auth,"http://127.0.0.1:19099",{disableWarnings:true});d.connectFirestoreEmulator(db,"127.0.0.1",18085)}
@@ -450,19 +452,21 @@ async function connect(){
 const stop=l=>{l.forEach(f=>f());l.length=0};
 const lost=e=>{if(e.code==="permission-denied")return;S.err=say(e);draw()};
 function onUser(user){
+  own.onUser(user);
   stop(offs);stop(baseOffs);stop(wkOffs);
   Object.assign(S,{user,owner:null,members:new Map(),reqs:[],reports:[],posts:[],amens:[],cms:[],code:"",busy:false,ready:false});
-  if(!user){S.view="intro";draw();return}
+  if(!user){S.view=own.wants()?"signin":"intro";draw();return}
   S.view="load";draw();
   const {d}=F;
   // wait until the server has saved a change: listening earlier is refused and the lists would stay frozen
-  const live=(ref,f)=>offs.push(d.onSnapshot(ref,{includeMetadataChanges:true},s=>{if(!s.metadata.hasPendingWrites)f(s)},lost));
+  const live=(ref,f)=>offs.push(d.onSnapshot(ref,{includeMetadataChanges:true},s=>{if(!s.metadata.hasPendingWrites&&!(s.metadata.fromCache&&!s.exists()))f(s)},lost)); // "missing" without internet only means not loaded
   live(F.root,s=>{S.owner=s.exists()?s.data().owner:null;S.ownKnown=true;route()});
   live(F.at("members",user.uid),s=>{S.isMember=s.exists();S.memKnown=true;S.name=s.exists()?s.data().name:"";route()});
-  offs.push(d.onSnapshot(F.at("requests",user.uid),s=>{S.asked=s.exists();S.reqKnown=true;if(s.exists())S.askName=s.data().name;route()},lost));
+  offs.push(d.onSnapshot(F.at("requests",user.uid),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache&&!s.exists())return;S.asked=s.exists();S.reqKnown=true;if(s.exists())S.askName=s.data().name;route()},lost));
   S.memKnown=S.reqKnown=S.ownKnown=false;
 }
 function route(){
+  if(S.view==="load")S.err="";
   if(!S.user||!S.memKnown||!S.reqKnown||!S.ownKnown)return;
   if(S.isMember&&S.owner===null)return; // the owner is needed to know which lists to open
   if(S.isMember){
@@ -515,18 +519,18 @@ const dis=()=>S.busy?" disabled":"";
 const errs=()=>(S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:"")+(S.msg?`<div class="flag" role="status" style="margin:0 0 14px">${esc(S.msg)}</div>`:"");
 const inp=(id,label,more="")=>`<div><label for="${id}">${label}</label><input id="${id}" value="${esc(val(id))}" ${more}></div>`;
 const when=t=>{const x=t?.toDate?.();if(!x)return L`Just now`;const days=Math.round((new Date(new Date().toDateString())-new Date(x.toDateString()))/864e5),h=x.toLocaleTimeString(zh?"zh-TW":[],{hour:"numeric",minute:"2-digit"});const d=days<=0?L`Today`:days===1?L`Yesterday`:fmtD(x);return L`${d}, ${h}`};
-const PRIV=()=>`<ul><li>${L`Members see your name, shared verses, comments and Amens.`}</li><li>${L`The group owner can also see your email, and could read anything stored in the group.`}</li><li>${L`Group data is stored with Google Firebase. Your personal weekly verses stay on your phone unless you share one.`}</li><li>${L`You can delete your posts or your whole account at any time.`}</li></ul>`;
+const PRIV=()=>`<ul><li>${L`Members see your name, shared verses, comments and Amens.`}</li><li>${L`The group owner can also see your email, and could read anything stored in the group.`}</li><li>${L`Group data is stored with Google Firebase. Your own weekly verses aren't shown to the group unless you share one.`}</li><li>${L`You can delete your posts or your whole account at any time.`}</li></ul>`;
 const out=()=>`<button class="lk" data-a="out">${L`Sign out`}</button>`;
 const V={
 load:()=>`<section class="card"><p class="empty">${S.err?esc(S.err):L`Opening the group…`}</p>${S.err?`<div class="acts"><button class="btn" data-a="retry">${L`Try again`}</button></div>`:""}</section>`,
 intro:()=>`<section class="card step"><h2>${L`Memorize together`}</h2><p>${L`Join your group to see each other's verse for the week, say Amen and leave a comment.`}</p><p class="hint" style="margin:0">${L`Your own weekly verses work without an account.`}</p><button class="btn gold" data-a="go" data-v="signin">${L`Join or open group`}</button></section>`,
-signin:()=>`<section class="card step"><h2>${S.mk?L`Make an account`:L`Sign in`}</h2>${errs()}<button class="btn gold" data-a="google"${dis()}>${L`Continue with Google`}</button><div class="or">${L`or use your email`}</div>
+signin:()=>`<section class="card step"><h2>${S.mk?L`Make an account`:L`Sign in`}</h2>${own.wants()?`<p>${L`Your verses are saved online after you sign in.`}</p>`:""}${errs()}<button class="btn gold" data-a="google"${dis()}>${L`Continue with Google`}</button><div class="or">${L`or use your email`}</div>
   <form class="step" data-f="mail">${inp("gE",L`Email`,'type="email" autocomplete="email" required')}${`<div><label for="gP">${L`Password`}</label><input id="gP" type="password" autocomplete="${S.mk?"new-password":"current-password"}" minlength="${S.mk?8:1}" required></div>`}
   <button class="btn"${dis()}>${S.mk?L`Make account`:L`Sign in with email`}</button></form>
   <div class="row"><button class="lk" data-a="mk">${S.mk?L`I have an account`:L`I'm new, make an account`}</button>${S.mk?"":`<button class="lk" data-a="forgot"${dis()}>${L`Forgot password`}</button>`}</div><button class="lk" data-a="go" data-v="intro">${L`Back`}</button></section>`,
 start:()=>`<section class="card step"><h2>${L`Not open yet`}</h2><p>${L`The group hasn't been started.`}</p>${errs()}<form class="step" data-f="start">${inp("gN",L`If you're the owner: your name to show`,'maxlength="30" autocomplete="off" required')}<button class="btn gold"${dis()}>${L`Start the group`}</button></form>${out()}</section>`,
 code:()=>`<section class="card"><form class="step" data-f="join"><h2>${L`Join your group`}</h2><p class="hint" style="margin:0">${L`Signed in as ${esc(S.user.email)}`}</p>${inp("gC",L`Invite code`,'autocomplete="off" autocapitalize="characters" required')}${inp("gN",L`Name to show`,`maxlength="30" autocomplete="off" placeholder="${L`e.g. Anna`}" required`)}
-  <div><h3>${L`Who sees what`}</h3>${PRIV()}</div><label class="chk"><input type="checkbox" id="gA"${S.f.gA?" checked":""}><span>${L`I'm 22 or older, and I've read who sees what.`}</span></label>${errs()}<button class="btn gold"${dis()}>${L`Ask to join`}</button></form><div class="row">${out()}<button class="lk" data-a="delacc">${two("delacc",L`Delete my account`,L`Tap again to delete`)}</button></div></section>`,
+  <div><h3>${L`Who sees what`}</h3>${PRIV()}</div><label class="chk"><input type="checkbox" id="gA"${S.f.gA?" checked":""}><span>${L`I'm 22 or older, and I've read who sees what.`}</span></label>${errs()}<button class="btn gold"${dis()}>${L`Ask to join`}</button></form><div class="row">${out()}<button class="lk" data-a="delacc">${two("delacc",L`Delete my account`,L`Tap again: deletes your posts and online verses`)}</button></div></section>`,
 wait:()=>`<section class="card step"><h2>${L`Waiting for approval`}</h2><p>${L`Thanks, ${esc(S.askName||"")}. The group owner will check your request. The group opens here by itself once you're approved.`}</p>${errs()}<button class="btn" data-a="unask"${dis()}>${L`Cancel my request`}</button>${out()}</section>`,
 feed:()=>{
   const [y,w]=S.wk.split("-").map(Number),now=S.wk===thisWk(),did=new Set(S.posts.map(p=>p.uid)),ppl=[...S.members].sort((a,b)=>(b[0]===S.user.uid)-(a[0]===S.user.uid)||a[1].localeCompare(b[1]));
@@ -540,7 +544,7 @@ members:()=>`<div class="gh"><h2>${L`Members`}<small>${S.members.size===1?L`${S.
   <section class="card"><h3>${L`Waiting for you`}</h3>${S.reqs.map(p=>`<div class="mem"><div class="who">${av(p.name)}<div>${esc(p.name)}<small>${esc(p.email)}${p.verified?"":" "+L`(email not confirmed: check it's really them)`}</small></div></div><div class="row"><button class="btn gold" data-a="ok" data-i="${esc(p.id)}"${dis()}>${L`Approve`}</button><button class="btn" data-a="no" data-i="${esc(p.id)}"${dis()}>${L`Decline`}</button></div></div>`).join("")||`<p class="empty">${L`No new requests.`}</p>`}</section>
   <section class="card"><h3>${L`Invite code`}</h3><p class="code">${esc(S.code)}</p><p class="hint">${L`People also need your approval. Make a new code if this one gets out.`}</p><button class="btn" data-a="newcode"${dis()}>${L`Make a new code`}</button></section>`:""}
   <section class="card"><h3>${L`In the group`}</h3>${[...S.members].sort((a,b)=>a[1].localeCompare(b[1])).map(([u,n])=>`<div class="mem"><div class="who">${av(n)}<div>${esc(n)}${u===S.user.uid||u===S.owner?`<small>${[u===S.user.uid?L`You`:"",u===S.owner?L`Group owner`:""].filter(Boolean).join(zh?"、":", ")}</small>`:""}</div></div>${isOwner()&&u!==S.user.uid?`<button class="lk" data-a="kick" data-i="${esc(u)}">${two("kick"+u,L`Remove`,L`Tap again: removes them and their posts`)}</button>`:""}</div>`).join("")}</section>
-  <section class="card"><h3>${L`Your account`}</h3><p class="hint" style="margin:0 0 10px">${L`Signed in as ${esc(S.user.email)}`}</p>${PRIV()}<div class="row"><button class="btn" data-a="out">${L`Sign out`}</button>${isOwner()?"":`<button class="btn" data-a="leave"${dis()}>${two("leave",L`Leave group`,L`Tap again: deletes your posts too`)}</button><button class="btn danger" data-a="delacc"${dis()}>${two("delacc",L`Delete my account`,L`Tap again: deletes your posts too`)}</button>`}</div></section>`};
+  <section class="card"><h3>${L`Your account`}</h3><p class="hint" style="margin:0 0 10px">${L`Signed in as ${esc(S.user.email)}`}</p>${PRIV()}<div class="row"><button class="btn" data-a="out">${L`Sign out`}</button>${isOwner()?"":`<button class="btn" data-a="leave"${dis()}>${two("leave",L`Leave group`,L`Tap again: deletes your posts too`)}</button><button class="btn danger" data-a="delacc"${dis()}>${two("delacc",L`Delete my account`,L`Tap again: deletes your posts and online verses`)}</button>`}</div></section>`};
 const words=e=>String(e.text||"").slice(0,1500),verse=t=>t?`<p class="vtext">${esc(String(t).slice(0,1500))}</p>`:"";
 function composer(did){
   const e=S.pick||entries[key(new Date().getFullYear(),curWeek())];
@@ -564,13 +568,124 @@ function draw(){
   const n=keep&&$(keep.id);if(n){n.focus({preventScroll:true});try{if(keep.s!=null)n.setSelectionRange(keep.s,keep.e)}catch(x){}}
 }
 function tab(t){const g=t==="group";box.hidden=!g;mine.hidden=g;$("tMine").setAttribute("aria-selected",String(!g));$("tGroup").setAttribute("aria-selected",String(g));scrollTo(0,0);
-  if(g){if(S.wk!==thisWk()&&S.view!=="feed")S.wk=thisWk();draw();connect().catch(()=>{F=null;S.view="load";S.err=L`The group needs an internet connection.`;draw()})}}
+  if(g){if(S.wk!==thisWk()&&S.view!=="feed")S.wk=thisWk();draw();connect().catch(()=>{S.view="load";S.err=L`The group needs an internet connection.`;draw()});
+    if(!navigator.onLine&&S.view==="load"){S.err=L`The group needs an internet connection.`;draw()}}}
+
+/* ---- own verses saved online: a private copy for each person at people/<uid>/verses/<week>.
+   The phone always saves first. Every week has a time; the newest one wins between phones ---- */
+const own=(()=>{
+const MK="verse-memory-sync",MAX=20000,card=$("own");
+let m=null;try{m=JSON.parse(localStorage.getItem(MK))}catch(e){}
+const first=!m?.T;if(first)m={uid:"",T:{}}; // T: week -> [time changed, fingerprint, "" when removed]
+let U=null,st="",R=null,rootOff=[],listOff=[],sending={},bad={},want=false,agreed=false,arm=false,note="";
+const keep=()=>{try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}};
+const mark=e=>{let h=5381;for(const c of JSON.stringify(e))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const count=()=>Object.keys(entries).length,idle=()=>m.uid?"out":"off";
+/* find what changed since last time. At opening, a missing verse means lost data, never "remove it online too" */
+function stamp(boot){
+  const now=Date.now();
+  for(const id in entries){const h=mark(entries[id]),o=m.T[id];if(o?.[1]!==h)m.T[id]=[boot&&first?Math.max(1,Date.parse(entries[id].saved)||1):Math.max(now,(o?.[0]||0)+1),h]}
+  for(const id in m.T)if(!entries[id]&&m.T[id][1]){if(boot)delete m.T[id];else m.T[id]=[Math.max(now,m.T[id][0]+1),""]}
+  keep();
+}
+const saveLocal=local.save;
+local.save=()=>{saveLocal();stamp();push();draw()};
+
+const root=()=>F.d.doc(F.db,"people/"+U.uid),list=()=>F.d.collection(F.db,"people/"+U.uid+"/verses");
+const fail=e=>{console.warn(e?.code||e);stop(rootOff);stop(listOff);R=null;st="err";draw()};
+function onUser(u){
+  stop(rootOff);stop(listOff);U=u;R=null;sending={};bad={};agreed=arm=false;note="";
+  if(!u){st=idle();draw();return}
+  st="load";draw();
+  if(want&&mine.hidden){tab("mine");card.scrollIntoView({block:"center"})}
+  rootOff.push(F.d.onSnapshot(root(),{includeMetadataChanges:true},s=>{
+    if(s.metadata.fromCache||s.metadata.hasPendingWrites)return;
+    if(s.exists())begin();
+    else if(want){want=false;F.d.setDoc(root(),{at:F.d.serverTimestamp()}).catch(fail)}
+    else{stop(listOff);R=null;if(m.uid===U.uid){m.uid="";keep()}st="ask";draw()}
+  },fail));
+}
+function begin(){
+  if(listOff.length)return;want=false;
+  if(m.uid&&m.uid!==U.uid&&count()&&!agreed){st="other";draw();return}
+  m.uid=U.uid;keep();st="load";draw();
+  listOff.push(F.d.onSnapshot(list(),{includeMetadataChanges:true},s=>{if(!s.metadata.fromCache)pull(s)},fail));
+}
+function clean(id,t){try{const e=JSON.parse(t),c={};if(key(e.year,e.week)!==id)return null;for(const k of ["year","week","raw","text","zhRef","saved","bi","book","ch","v1","v2"])if(e[k]!=null)c[k]=e[k];return c.bi==null||BOOKS[c.bi]?c:null}catch(e){return null}}
+function pull(s){
+  const empty=!count();let changed=false;R??=new Map();
+  for(const x of s.docs){
+    if(x.metadata.hasPendingWrites)continue;
+    const id=x.id,{e,t}=x.data(),l=m.T[id],c=e?clean(id,e):null;R.set(id,t);
+    if(e&&!c)continue;
+    const h=c?mark(c):"";
+    if(l&&(l[0]>t||(l[0]===t&&l[1]===h)))continue;
+    if(c)entries[id]=c;else delete entries[id];
+    m.T[id]=[t,h];changed=true;
+  }
+  st="on";
+  if(changed){saveLocal();keep();if(empty){touched=false;openAtVerse()}show()}
+  push();draw();
+}
+/* a verse someone is typing stays as it is */
+function show(){const f=$("fRaw");if(f&&(f.value!==f.defaultValue||document.activeElement===f)){renderTop();renderWeeks();renderHist()}else render()}
+const waiting=()=>R?Object.keys(m.T).filter(id=>m.T[id][1]?m.T[id][0]>(R.get(id)||0):R.has(id)&&m.T[id][0]>R.get(id)):[];
+function push(){
+  if(st!=="on"||!R)return;
+  for(const id of waiting()){
+    const t=m.T[id][0],e=entries[id]?JSON.stringify(entries[id]):"",r=R;
+    if(sending[id]===t||bad[id]===t)continue;
+    if(e.length>MAX){bad[id]=t;continue}
+    sending[id]=t;
+    F.d.setDoc(F.d.doc(list(),id),{e,t,at:F.d.serverTimestamp()}).then(()=>r.set(id,Math.max(t,r.get(id)||0)),x=>{console.warn(x?.code||x);bad[id]=t}).finally(()=>{if(sending[id]===t)delete sending[id];draw()});
+  }
+}
+/* removes the whole online copy; the verses on the phone stay */
+async function forget(){await F.d.deleteDoc(root());const s=await F.d.getDocs(list());await wipe(s.docs.map(x=>x.ref))}
+
+async function turnOn(){
+  want=true;note="";st="load";draw();
+  try{await connect();await F.auth.authStateReady()}catch(e){want=false;st=idle();note="net";draw();return}
+  if(F.auth.currentUser)onUser(F.auth.currentUser);
+  else{st=idle();draw();S.view="signin";S.err=S.msg="";tab("group")}
+}
+const B={
+  on:turnOn,
+  again:()=>U?onUser(U):turnOn(),
+  add:()=>{agreed=true;for(const id in m.T)if(!m.T[id][1])delete m.T[id];begin()},
+  only:()=>{agreed=true;entries={};m.T={};saveLocal();keep();render();begin()},
+  stop:()=>{if(!arm){arm=true;draw();return}arm=false;if(!navigator.onLine){note="net";draw();return}st="load";draw();forget().then(()=>{note="gone";draw()},fail)}
+};
+const V2={
+  off:()=>`<p>${L`If you lose or change your phone, sign in and your verses come back.`}</p><p class="hint">${L`Your group can't see them. They are kept with Google Firebase, where the person who runs this app could technically see them.`}</p><div class="acts"><button class="btn gold" data-o="on">${L`Turn on`}</button></div>`,
+  out:()=>`<p>${L`You're signed out, so new verses are saved on this phone only.`}</p><div class="acts"><button class="btn gold" data-o="on">${L`Sign in`}</button></div>`,
+  other:()=>`<p>${L`The verses on this phone were saved by another account. What should happen to them?`}</p><p class="hint">${L`“Use only mine” takes them off this phone. Anything that account hasn't saved online yet is lost.`}</p><div class="acts"><button class="btn" data-o="only">${L`Use only mine`}</button><button class="btn" data-o="add">${L`Add them to my account`}</button></div>`,
+  load:()=>`<p>${navigator.onLine?L`Connecting… Your verses are saved on this phone.`:L`No internet. Your verses are saved on this phone and go online later.`}</p>`,
+  err:()=>`<p>${L`Couldn't reach your online verses. They are still saved on this phone.`}</p><div class="acts"><button class="btn" data-o="again">${L`Try again`}</button></div>`,
+  on:()=>{const w=waiting(),b=w.filter(id=>bad[id]===m.T[id][0]);
+    return `<p>${b.length?L`Couldn't save online: ${b.map(id=>L`week ${+id.slice(6)}, ${id.slice(0,4)}`).join(" · ")}. It is still saved on this phone.`:w.length?navigator.onLine?L`Saving online…`:L`No internet. Your verses are saved on this phone and go online later.`:L`All your verses are saved online (${count()}).`}</p><p class="hint">${L`Signed in as ${esc(U.email)}`}</p><button class="lk" data-o="stop">${arm?L`Tap again: deletes the online copy, keeps this phone's`:L`Stop and delete the online copy`}</button>`}
+};
+V2.ask=V2.off;
+function draw(){
+  st||=idle();
+  card.innerHTML=`<h2>${L`Save my verses online`}</h2>`+V2[st]()+(note?`<p class="hint" role="status">${note==="net"?L`No internet connection. Please try again.`:L`The online copy is deleted. Your verses are still on this phone.`}</p>`:"");
+  setStatus(st==="on"&&!waiting().length?L`Saved on this phone and online.`:L`Saved on this device only.`);
+}
+card.addEventListener("click",ev=>{const b=ev.target.closest("button[data-o]");if(!b)return;if(b.dataset.o!=="stop")arm=false;note="";B[b.dataset.o]()});
+/* connect by itself only for someone who has turned this on */
+const wake=()=>{if(m.uid&&!F&&navigator.onLine)connect().catch(()=>{});draw()};
+addEventListener("online",wake);addEventListener("offline",draw);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&m.uid&&!F)wake()});
+onLang.push(draw);
+stamp(true);
+return {onUser,forget,start:()=>{st=m.uid?"load":"off";draw();if(m.uid)connect().catch(()=>draw())},wants:()=>want,cancel:()=>{want=false}};
+})();
 
 /* ---- actions ---- */
 const armed=id=>{if(S.arm===id){S.arm="";return true}S.arm=id;draw();return false};
 const newCode=()=>{const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(8));return "GOOD-"+[...r].map(x=>c[x%c.length]).join("")};
 const A={
- go:d=>{S.view=d.v;S.err=S.msg="";draw();scrollTo(0,0)},
+ go:d=>{if(d.v==="intro")own.cancel();S.view=d.v;S.err=S.msg="";draw();scrollTo(0,0)},
  retry:()=>{S.err="";tab("group")},
  mk:()=>{S.mk=!S.mk;S.err=S.msg="";draw()},
  google:()=>run(async()=>{await F.u.signInWithPopup(F.auth,new F.u.GoogleAuthProvider())}),
@@ -599,6 +714,7 @@ const A={
  delacc:()=>{if(!armed("delacc"))return;run(async()=>{const u=S.user;
    if(Date.now()-new Date(u.metadata.lastSignInTime)>4*6e4){S.err=L`For safety, sign out, sign in again, then delete your account within a few minutes.`;const m=S.err;setTimeout(()=>{S.err=m;draw()});return}
    if(S.isMember){await wipePerson(u.uid);await F.d.deleteDoc(F.at("members",u.uid))}
+   await own.forget();
    await F.d.deleteDoc(F.at("requests",u.uid));await F.u.deleteUser(u);S.f={}})}};
 const FORMS={
  mail:()=>{const p=$("gP").value,e=val("gE").trim();run(async()=>{if(S.mk){const c=await F.u.createUserWithEmailAndPassword(F.auth,e,p);F.u.sendEmailVerification(c.user).catch(()=>{})}else await F.u.signInWithEmailAndPassword(F.auth,e,p)})},
@@ -612,9 +728,10 @@ MSG["x-owner"]="Only the owner's Google account can start the group.";MSG["x-cod
 box.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a;if(!["delpost","kick","leave","delacc"].includes(a))S.arm="";A[a](b.dataset)});
 box.addEventListener("input",ev=>{const t=ev.target;if(!t.id||t.id==="gP")return;S.f[t.id]=t.type==="checkbox"?t.checked:t.value});
 box.addEventListener("submit",ev=>{ev.preventDefault();FORMS[ev.target.dataset.f](ev.target)});
-$("tMine").onclick=()=>tab("mine");$("tGroup").onclick=()=>tab("group");
+$("tMine").onclick=()=>{own.cancel();tab("mine")};$("tGroup").onclick=()=>tab("group");
 $("detail").addEventListener("click",ev=>{if(ev.target.id!=="shareGrp")return;S.pick=entries[key(year,week)];S.compose=true;S.wk=thisWk();if(S.ready){S.view="feed";listenWeek()}tab("group")});
 document.body.classList.add("hasgroup");$("nav").hidden=false;$("tMine").setAttribute("aria-selected","true");
+own.start();
 })();
 
 /* ---- backup as a text file: verses to read first, then one line of data for Restore ---- */
@@ -645,7 +762,7 @@ $("bkFile").onchange=async()=>{
 };
 }
 /* ---- what's new: shown once after an update. Add the new version at the top of updates/news.json ---- */
-const NEWS=[{"v":"2.4","en":["After an update, this window tells you what changed.","See it again any time under Help and updates."],"zh":["更新後，這個視窗會告訴你有哪些改變。","隨時可以到「說明與更新」再看一次。"]},{"v":"2.3","en":["Sharing with your group now includes the whole verse.","The app is available in Traditional Chinese: use the button at the top right."],"zh":["分享到小組時，會包含整節經文。","新增繁體中文介面，可用右上角的按鈕切換。"]},{"v":"2.2","en":["The app asks before it updates.","Save your backup as a file."],"zh":["App 更新前會先詢問你。","備份可以存成檔案。"]}];
+const NEWS=[{"v":"2.5","en":["You can save your own verses online. Turn it on under My verses, in “Save my verses online”.","If you change or lose your phone, sign in and they come back."],"zh":["可以把自己的經節存到線上。到「我的經節」的「線上保存我的經節」開啟。","換手機或手機遺失時，登入後經節就會回來。"]},{"v":"2.4","en":["After an update, this window tells you what changed.","See it again any time under Help and updates."],"zh":["更新後，這個視窗會告訴你有哪些改變。","隨時可以到「說明與更新」再看一次。"]},{"v":"2.3","en":["Sharing with your group now includes the whole verse.","The app is available in Traditional Chinese: use the button at the top right."],"zh":["分享到小組時，會包含整節經文。","新增繁體中文介面，可用右上角的按鈕切換。"]},{"v":"2.2","en":["The app asks before it updates.","Save your backup as a file."],"zh":["App 更新前會先詢問你。","備份可以存成檔案。"]}];
 {
 const SK="verse-memory-seen",box=$("news"),num=v=>v.split(".").reduce((n,x)=>n*1000+ +x,0);
 let list=[];
@@ -663,7 +780,7 @@ else seen(); // someone new has nothing to catch up on
 }
 /* ---- updates: look for a newer version, then ask. Nothing changes until Update is tapped ---- */
 {
-const BUILD="5da41e4361",say=t=>{$("upMsg").textContent=t},bar=$("upBar"),ask=t=>{$("upTxt").textContent=t;bar.hidden=false};
+const BUILD="fa60fae37a",say=t=>{$("upMsg").textContent=t},bar=$("upBar"),ask=t=>{$("upTxt").textContent=t;bar.hidden=false};
 let last=0,going=false,sure=false,later="",laterAt=0;
 const newest=async()=>{const r=await fetch("sw.js?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("offline");return (/verse-memory-([0-9a-f]{10})/.exec(await r.text())||[])[1]||BUILD};
 const typing=()=>[...document.querySelectorAll("textarea,input")].some(e=>e.type!=="search"&&e.id!=="bkText"&&(e.value!==e.defaultValue||(e.closest("#group")&&e.value)));
