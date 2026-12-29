@@ -1,5 +1,5 @@
 // Newest page when online; the last saved copy when offline or slow.
-const C="verse-memory-77a5d8906d",FONTS="verse-memory-fonts",FILES=["./","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="verse-memory-a33c433afc",FONTS="verse-memory-fonts",FILES=["./","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"no-cache"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("verse-memory-")&&k!==C&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
